@@ -8,6 +8,8 @@ export const ADDONS = [
     pitch: "Whisper-to-invite raid builder with per-role waitlists and a live LFM line for 10, 20 and 40-player raids.", topics: ["raids"] },
   { slug: "watchers-ledger", name: "Watchers Ledger", logo: "watchers-ledger", page: `${WS}/watchers-ledger`, curseforge: "https://www.curseforge.com/wow/addons/watchers-ledger",
     pitch: "Tracks The Watchers reputation and the five brooch shards for the Barrow Deeps door, for you, your alts and your group.", topics: ["raids", "reputation"] },
+  { slug: "slotwatch", name: "Slotwatch", logo: "slotwatch", page: `${WS}/slotwatch`, curseforge: null,
+    pitch: "Counts the instance cap for you, your alts and your group, and shows when the next slot frees up.", topics: ["dungeons", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
