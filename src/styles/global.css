@@ -197,3 +197,6 @@ ul.events li{display:flex;gap:12px;align-items:flex-start}
 @media (max-width:760px){.ph-emblem{display:none}.page-hero .wrap{padding-bottom:30px}}
 .crumbs-spacer{height:28px}
 .page-hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.addon-card{display:flex;gap:14px;align-items:flex-start}
+.addon-card img{flex:none;width:64px;height:64px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line2),0 6px 18px rgba(0,0,0,.5)}
+.addon-card h3{margin-top:2px}

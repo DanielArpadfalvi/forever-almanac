@@ -9,8 +9,8 @@ import { SITE } from "../config.mjs";
   <p class="mut" style="margin-top:28px">Forever Workshop, the team behind this site, makes these addons. All of them are free and open source (MIT), with no paywalled features. Full details and downloads are on <a href={SITE.workshop}>forever-workshop.pages.dev</a>.</p>
   <div class="cards">
     {ADDONS.map((a) => (
-      <div class="card" style="display:flex;gap:12px">
-        <img src={`/addons/${a.logo}.png`} alt="" width="48" height="48" loading="lazy" style="border-radius:8px;flex:none" />
+      <div class="card addon-card">
+        <img src={`/addons/${a.logo}.png`} alt="" width="64" height="64" loading="lazy" />
         <div>
           <h3>{a.name}</h3>
           <p class="small mut" style="margin:0 0 8px">{a.pitch}</p>
