@@ -51,7 +51,7 @@ const jsonld = [
       {addons.length > 0 && (
         <section>
           <h2 id="addons">Addons that help here</h2>
-          {addons.map((s: string, i: number) => <AddonCard slug={s} slot={`g-${i}`} />)}
+          <div class="addon-pair">{addons.map((s: string, i: number) => <AddonCard slug={s} slot={`g-${i}`} />)}</div>
           <p class="small mut">Free, open source and made by us, the team behind this site. Third-party options are named in the text where we know they work on Forever.</p>
         </section>
       )}

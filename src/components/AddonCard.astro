@@ -33,13 +33,16 @@ const others = ADDONS.filter((x) => x.slug !== a.slug).slice(0, 8);
     </div>
   </aside>
 ) : (
-  <aside class="promo" data-promo="addon">
-    <img src={`/addons/${a.logo}.png`} alt="" width="60" height="60" loading="lazy" />
-    <div>
-      <span class="lbl">Our addon · free</span>
-      <strong>{a.name}</strong>
+  <aside class="promo promo-card" data-promo="addon">
+    <div class="pc-logo"><img src={`/addons/${a.logo}.png`} alt="" width="72" height="72" loading="lazy" /></div>
+    <div class="pc-body">
+      <span class="lbl">Our addon · free · open source</span>
+      <strong class="pc-name">{a.name}</strong>
+      <span class="pc-tags">{a.topics.slice(0, 2).map((t: string) => <span class="badge b-ok">{t}</span>)}</span>
       <p>{why ?? a.pitch}</p>
-      <a class="btn" href={a.page} rel="noopener" data-track={track}>Get {a.name}</a>
+      <div class="pc-foot">
+        <a class="btn" href={a.page} rel="noopener" data-track={track}>Get {a.name}</a>
+      </div>
     </div>
   </aside>
 )}
