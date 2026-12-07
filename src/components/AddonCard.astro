@@ -1,17 +1,45 @@
 ---
 // "Our addon" card. Max 2 per page (checked by scripts/check-promo.mjs via data-promo="addon").
-import { addonBySlug } from "../data/addons.mjs";
-interface Props { slug: string; slot: string; why?: string }
-const { slug, slot, why } = Astro.props;
+// variant "featured": large homepage spotlight with a strip of the other addons (internal links to /addons/).
+import { addonBySlug, ADDONS } from "../data/addons.mjs";
+interface Props { slug: string; slot: string; why?: string; variant?: "default" | "featured" }
+const { slug, slot, why, variant = "default" } = Astro.props;
 const a = addonBySlug(slug);
 if (!a) throw new Error(`Unknown addon slug: ${slug}`);
+const track = `addon:${a.slug}:${slot}`.slice(0, 40);
+const others = ADDONS.filter((x) => x.slug !== a.slug).slice(0, 8);
 ---
-<aside class="promo" data-promo="addon">
-  <img src={`/addons/${a.logo}.png`} alt="" width="56" height="56" loading="lazy" />
-  <div>
-    <span class="lbl">Our addon · free</span>
-    <strong>{a.name}</strong>
-    <p>{why ?? a.pitch}</p>
-    <a class="btn" href={a.page} rel="noopener" data-track={`addon:${a.slug}:${slot}`.slice(0, 40)}>Get {a.name}</a>
-  </div>
-</aside>
+{variant === "featured" ? (
+  <aside class="promo promo-featured" data-promo="addon" aria-labelledby={`ad-${a.slug}`}>
+    <div class="pf-main">
+      <div class="pf-logo"><img src={`/addons/${a.logo}.png`} alt="" width="112" height="112" loading="lazy" /></div>
+      <div>
+        <span class="lbl">Addon of the day · free · made by us</span>
+        <h2 id={`ad-${a.slug}`} class="no-rule">{a.name}</h2>
+        <p>{why ?? a.pitch}</p>
+        <div class="badges" style="margin:0 0 14px">{a.topics.map((t: string) => <span class="badge b-ok">{t}</span>)}<span class="badge b-ai">open source · MIT</span></div>
+        <div class="ctas">
+          <a class="btn" href={a.page} rel="noopener" data-track={track}>Get {a.name}</a>
+          <a class="btn ghost" href="/addons/">All {ADDONS.length} addons</a>
+        </div>
+      </div>
+    </div>
+    <div class="pf-more">
+      <span class="lbl">More from Forever Workshop</span>
+      <div class="pf-strip">
+        {others.map((o) => <a href="/addons/" title={o.name}><img src={`/addons/${o.logo}.png`} alt={o.name} width="40" height="40" loading="lazy" /></a>)}
+        <a href="/addons/" class="pf-plus" title="All addons">+{ADDONS.length - 1 - others.length}</a>
+      </div>
+    </div>
+  </aside>
+) : (
+  <aside class="promo" data-promo="addon">
+    <img src={`/addons/${a.logo}.png`} alt="" width="60" height="60" loading="lazy" />
+    <div>
+      <span class="lbl">Our addon · free</span>
+      <strong>{a.name}</strong>
+      <p>{why ?? a.pitch}</p>
+      <a class="btn" href={a.page} rel="noopener" data-track={track}>Get {a.name}</a>
+    </div>
+  </aside>
+)}
