@@ -1,10 +1,9 @@
 ---
 import Icon from "./Icon.astro";
+import { guideArt } from "../lib/guide-art.mjs";
 interface Props { g: any }
 const { g } = Astro.props;
-const last = g.id.split("/").pop();
-const art = ["barrow-deeps", "hyjal-summit", "onyxia", "leveling"].includes(last) ? last : g.id === "raids" ? "raids" : g.data.topics.includes("leveling") ? "leveling" : "raids";
-const accent = art === "raids" ? "all" : art;
+const { icon: art, accent } = guideArt(g.id, g.data.topics);
 ---
 <a class:list={["card stretch guide-card", `raid-${accent}`]} href={`/guides/${g.id}/`}>
   <div class="art"><Icon name={art as any} /></div>

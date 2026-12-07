@@ -5,6 +5,9 @@ import RestedXP from "../components/RestedXP.astro";
 import AdSlot from "../components/AdSlot.astro";
 import Authorship from "../components/Authorship.astro";
 import { SITE } from "../config.mjs";
+import Landscape from "../components/Landscape.astro";
+import Icon from "../components/Icon.astro";
+import { guideArt } from "../lib/guide-art.mjs";
 import { ADDONS } from "../data/addons.mjs";
 
 interface Props { entry: any; headings: { depth: number; slug: string; text: string }[] }
@@ -16,6 +19,7 @@ const stale = g.patch !== SITE.patch || ageDays > 60;
 const toc = headings.filter((h) => h.depth === 2);
 // Addon cards: explicit list first, otherwise the first addon matching a topic. Max 2.
 const addons = (g.related_addons.length ? g.related_addons : ADDONS.filter((a) => a.topics.some((t) => g.topics.includes(t))).map((a) => a.slug)).slice(0, 2);
+const art = guideArt(entry.id, g.topics);
 const crumbs = entry.id.split("/").slice(0, -1);
 const jsonld = [
   {
@@ -31,15 +35,27 @@ const jsonld = [
 ];
 ---
 <Base title={g.title} description={g.description} jsonld={jsonld}>
-  <p class="crumbs"><a href="/guides/">Guides</a>{crumbs.map((c: string, i: number) => <> › <a href={`/guides/${crumbs.slice(0, i + 1).join("/")}/`}>{c.replace(/-/g, " ")}</a></>)}</p>
+  <section slot="hero" class:list={["hero page-hero", `raid-${art.accent}`]} aria-labelledby="g-h">
+    <Landscape glow={art.glow} moon={false} tree={false} />
+    <div class="wrap">
+      <p class="crumbs"><a href="/guides/">Guides</a>{crumbs.map((c: string, i: number) => <> › <a href={`/guides/${crumbs.slice(0, i + 1).join("/")}/`}>{c.replace(/-/g, " ")}</a></>)}</p>
+      <div class="ph-row">
+        <div>
+          <span class="eyebrow">{g.topics.includes("raids") ? "Raid guide" : "Guide"} · WoW: Forever</span>
+          <h1 id="g-h">{g.title}</h1>
+          <p class="lead">{g.description}</p>
+          <div class="badges">
+            <span class:list={["badge", `b-${g.confidence}`]}>{g.confidence} · patch {g.patch}</span>
+            <Authorship authorship={g.authorship} />
+            <span class="small mut">Last verified {lastVerified.toISOString().slice(0, 10)}{g.changelog.length > 0 && <> · <a href="#changelog">changelog</a></>}</span>
+          </div>
+        </div>
+        <Icon name={art.icon as any} class="ph-emblem" />
+      </div>
+    </div>
+  </section>
   <div class="grid">
     <article class="prose">
-      <h1>{g.title}</h1>
-      <div class="badges">
-        <span class:list={["badge", `b-${g.confidence}`]}>{g.confidence} · patch {g.patch}</span>
-        <Authorship authorship={g.authorship} />
-        <span class="small mut">Last verified {lastVerified.toISOString().slice(0, 10)}{g.changelog.length > 0 && <> · <a href="#changelog">changelog</a></>}</span>
-      </div>
       {stale && <p class="stale">This guide was last checked against patch {g.patch} on {lastVerified.toISOString().slice(0, 10)}. Parts may be out of date.</p>}
       {g.affiliate === "inline" && <RestedXP slot={`guide-inline:${entry.id.split("/").pop()}`} variant="inline" />}
       <slot />

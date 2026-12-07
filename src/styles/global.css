@@ -181,3 +181,17 @@ ul.events li{display:flex;gap:12px;align-items:flex-start}
 .sticky{position:sticky;top:86px}
 .page-head{padding:10px 0 4px}
 .ti{width:24px;height:24px;color:var(--gold);flex:none}
+
+/* page hero (guides) */
+.page-hero .wrap{padding-top:8px;padding-bottom:44px}
+.page-hero .crumbs{margin:16px 0 18px}
+.page-hero h1{font-size:clamp(28px,4.2vw,48px);max-width:22ch;margin:10px 0 12px}
+.page-hero .lead{margin:0 0 16px;max-width:62ch}
+.page-hero .eyebrow{color:var(--accent-solid,var(--gold2))}
+.page-hero .badges{margin:0}
+.page-hero + .wrap{margin-top:0}
+.page-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent-solid,var(--gold)),transparent);opacity:.7}
+.ph-row{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.ph-emblem{flex:none;width:150px;height:150px;color:var(--accent-solid,var(--gold));opacity:.95;
+  filter:drop-shadow(0 0 24px var(--accent-solid,var(--gold))) drop-shadow(0 0 60px color-mix(in srgb,var(--accent-solid,var(--gold)) 50%,transparent))}
+@media (max-width:760px){.ph-emblem{display:none}.page-hero .wrap{padding-bottom:30px}}
