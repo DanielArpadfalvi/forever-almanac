@@ -1,0 +1,14 @@
+---
+// AI / human authorship badge (plan 4.5). Links to the AI policy.
+interface Props { authorship: "human" | "ai-assisted" | "ai-reviewed" | "ai-auto"; reviewedOn?: Date }
+const { authorship, reviewedOn } = Astro.props;
+const d = reviewedOn ? reviewedOn.toISOString().slice(0, 10) : null;
+const text = {
+  "human": "Written by Forever Workshop",
+  "ai-assisted": "Written by Forever Workshop · AI-assisted",
+  "ai-reviewed": `Written by AI · reviewed by a human${d ? ` on ${d}` : ""}`,
+  "ai-auto": "Written by AI from official sources · not yet human-reviewed",
+}[authorship];
+const cls = authorship === "human" ? "badge b-ok" : authorship === "ai-auto" ? "badge b-warn" : "badge b-ai";
+---
+<a class={cls} href="/ai-policy/" style="text-decoration:none">{text}</a>

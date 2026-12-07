@@ -1,0 +1,26 @@
+{
+  "name": "forever-almanac",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Community site for WoW: Forever players: guides, raid resets, news digest, Forever Workshop addons.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-promo.mjs",
+    "preview": "astro preview",
+    "check:promo": "node scripts/check-promo.mjs",
+    "feeds": "node scripts/fetch-feeds.mjs",
+    "digest": "node scripts/draft-digest.mjs",
+    "digest:dry": "node scripts/draft-digest.mjs --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "fast-xml-parser": "5.12.1",
+    "zod": "4.6.7"
+  }
+}

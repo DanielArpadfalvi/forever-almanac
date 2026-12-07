@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { EVENTS } from "../data/events.mjs";
+import { SITE } from "../config.mjs";
+const jsonld = EVENTS.filter((e) => e.start).map((e) => ({
+  "@context": "https://schema.org", "@type": "Event", name: e.title, startDate: e.start,
+  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", eventStatus: "https://schema.org/EventScheduled",
+  location: { "@type": "VirtualLocation", url: SITE.url },
+}));
+const webcal = new URL("/calendar.ics", Astro.site).href.replace(/^https?:/, "webcal:");
+---
+<Base title="WoW: Forever Event Calendar" description="WoW: Forever event calendar: raid openings, resets, holidays and announced updates. Subscribe in Google or Apple Calendar." jsonld={jsonld}>
+  <h1>Event calendar</h1>
+  <p><a class="btn" href={webcal}>Subscribe (Apple / Outlook)</a> <a class="btn ghost" href="/calendar.ics">Download .ics</a></p>
+  <p class="small mut">Google Calendar: Other calendars → From URL → paste <code>{new URL("/calendar.ics", Astro.site).href}</code></p>
+  <ul class="plain prose">
+    {EVENTS.map((e) => (
+      <li>
+        <strong>{e.title}</strong> {!e.confirmed && <span class="badge b-early">unconfirmed</span>}<br />
+        <span class="small mut">{e.start ? new Date(e.start).toUTCString().slice(0, 22) + " UTC" : "Date not announced"}</span>
+        {e.note && <p class="small" style="margin:4px 0">{e.note}</p>}
+        <span class="small">{e.link && <a href={e.link}>More</a>}{e.link && e.source && " · "}{e.source && <a href={e.source} rel="nofollow noopener">Source</a>}</span>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,82 @@
+---
+import Base from "./Base.astro";
+import AddonCard from "../components/AddonCard.astro";
+import RestedXP from "../components/RestedXP.astro";
+import AdSlot from "../components/AdSlot.astro";
+import Authorship from "../components/Authorship.astro";
+import { SITE } from "../config.mjs";
+import { ADDONS } from "../data/addons.mjs";
+
+interface Props { entry: any; headings: { depth: number; slug: string; text: string }[] }
+const { entry, headings } = Astro.props;
+const g = entry.data;
+const lastVerified: Date = g.last_verified;
+const ageDays = Math.floor((Date.now() - lastVerified.getTime()) / 864e5);
+const stale = g.patch !== SITE.patch || ageDays > 60;
+const toc = headings.filter((h) => h.depth === 2);
+// Addon cards: explicit list first, otherwise the first addon matching a topic. Max 2.
+const addons = (g.related_addons.length ? g.related_addons : ADDONS.filter((a) => a.topics.some((t) => g.topics.includes(t))).map((a) => a.slug)).slice(0, 2);
+const crumbs = entry.id.split("/").slice(0, -1);
+const jsonld = [
+  {
+    "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
+    dateModified: lastVerified.toISOString(), author: { "@type": "Organization", name: "Forever Workshop" },
+    publisher: { "@type": "Organization", name: SITE.name },
+  },
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [{ "@type": "ListItem", position: 1, name: "Guides", item: new URL("/guides/", Astro.site).href },
+      ...crumbs.map((c: string, i: number) => ({ "@type": "ListItem", position: i + 2, name: c, item: new URL(`/guides/${crumbs.slice(0, i + 1).join("/")}/`, Astro.site).href }))],
+  },
+];
+---
+<Base title={g.title} description={g.description} jsonld={jsonld}>
+  <p class="crumbs"><a href="/guides/">Guides</a>{crumbs.map((c: string, i: number) => <> › <a href={`/guides/${crumbs.slice(0, i + 1).join("/")}/`}>{c.replace(/-/g, " ")}</a></>)}</p>
+  <div class="grid">
+    <article class="prose">
+      <h1>{g.title}</h1>
+      <div class="badges">
+        <span class:list={["badge", `b-${g.confidence}`]}>{g.confidence} · patch {g.patch}</span>
+        <Authorship authorship={g.authorship} />
+        <span class="small mut">Last verified {lastVerified.toISOString().slice(0, 10)}{g.changelog.length > 0 && <> · <a href="#changelog">changelog</a></>}</span>
+      </div>
+      {stale && <p class="stale">This guide was last checked against patch {g.patch} on {lastVerified.toISOString().slice(0, 10)}. Parts may be out of date.</p>}
+      {g.affiliate === "inline" && <RestedXP slot={`guide-inline:${entry.id.split("/").pop()}`} variant="inline" />}
+      <slot />
+      {addons.length > 0 && (
+        <section>
+          <h2 id="addons">Addons that help here</h2>
+          {addons.map((s: string, i: number) => <AddonCard slug={s} slot={`g-${i}`} />)}
+          <p class="small mut">Free, open source and made by us, the team behind this site. Third-party options are named in the text where we know they work on Forever.</p>
+        </section>
+      )}
+      <AdSlot id="guide-bottom" w={728} h={90} />
+      {g.sources.length > 0 && (
+        <section>
+          <h2 id="sources">Sources</h2>
+          <ul>{g.sources.map((s: string) => <li><a href={s} rel="nofollow noopener">{new URL(s).hostname.replace(/^www\./, "")}{new URL(s).pathname.length > 1 ? new URL(s).pathname.slice(0, 60) : ""}</a></li>)}</ul>
+          <p class="small mut">Several sources are third-party sites; anything not confirmed by Blizzard or in game is marked as unverified in the text.</p>
+        </section>
+      )}
+      {g.changelog.length > 0 && (
+        <section>
+          <h2 id="changelog">Changelog</h2>
+          <ul>{g.changelog.map((c: any) => <li><b>{c.date.toISOString().slice(0, 10)}</b>: {c.note}</li>)}</ul>
+        </section>
+      )}
+      <p><a href={SITE.discord} rel="noopener">Found a mistake? Tell us on Discord</a> · <a href="/corrections/">Corrections log</a></p>
+    </article>
+    <aside>
+      <div class="sticky">
+        {toc.length > 2 && (
+          <nav class="card toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        {g.affiliate === "sidebar" && <RestedXP slot={`guide-side:${entry.id.split("/").pop()}`} variant={g.topics.includes("leveling") ? "sidebar" : "small"} />}
+        <AdSlot id="guide-side" w={300} h={600} />
+      </div>
+    </aside>
+  </div>
+</Base>

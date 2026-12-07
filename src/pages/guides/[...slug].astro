@@ -1,0 +1,15 @@
+---
+import { render } from "astro:content";
+import Guide from "../../layouts/Guide.astro";
+import { getGuides } from "../../lib/content.mjs";
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<Guide entry={entry} headings={headings}>
+  <Content />
+</Guide>

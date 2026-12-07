@@ -1,0 +1,33 @@
+{
+  "_comment": "Feed sources for scripts/fetch-feeds.mjs. tier: official = may be cited as a fact; community = signal only (what people talk about), never cited alone. Check robots.txt and terms before enabling a source. enabled:false = URL not yet verified.",
+  "userAgent": "ForeverAlmanacBot/0.1 (+https://forever-almanac.pages.dev/about/)",
+  "minHoursBetweenFetches": 1,
+  "sources": [
+    {
+      "id": "blizzard-forums-latest",
+      "tier": "official",
+      "type": "rss",
+      "url": "https://us.forums.blizzard.com/en/wow/latest.rss",
+      "onlyBlue": true,
+      "enabled": false,
+      "note": "Discourse feed. Replace with the WoW: Forever category feed (/c/<slug>.rss) once the slug is confirmed. onlyBlue: keep only Blizzard-staff posts."
+    },
+    {
+      "id": "blizzard-news",
+      "tier": "official",
+      "type": "rss",
+      "url": "https://news.blizzard.com/en-us/feed/world-of-warcraft",
+      "enabled": false,
+      "note": "UNVERIFIED URL. Blizzard has no documented RSS; if none exists, use the news list page with a title/link-only parser."
+    },
+    {
+      "id": "wowhead-news",
+      "tier": "community",
+      "type": "rss",
+      "url": "https://www.wowhead.com/news/rss/all",
+      "enabled": true,
+      "note": "Signal only. Never copy text; the digest must confirm facts with an official source."
+    }
+  ],
+  "keywords": ["forever", "barrow deeps", "hyjal", "onyxia", "skyborne", "hardcore"]
+}

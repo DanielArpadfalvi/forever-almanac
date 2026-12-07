@@ -1,0 +1,17 @@
+---
+import Page from "../layouts/Page.astro";
+import { SITE } from "../config.mjs";
+---
+<Page title="How we make money" description="Affiliate links, our own addons and ads on Forever Almanac: what they are and how we label them." updated="2026-12-07">
+  <p>The site is free to read. This is how we pay for it, and how each part is labelled on the page.</p>
+  <h2>Affiliate links</h2>
+  <p>We are a <strong>RestedXP</strong> affiliate. If you buy a RestedXP guide through one of our links, we get a commission. You pay the same price either way. These links are marked <em>"Affiliate link · we earn a commission"</em> and carry <code>rel="sponsored"</code>. We only place them where they are relevant (leveling pages), and every guide works without buying anything.</p>
+  <h2>Our own addons</h2>
+  <p>Cards marked <em>"Our addon"</em> point to addons made by Forever Workshop, the team behind this site. They are free and open source, with no paid features. We recommend them where they solve the problem a page is about, and we name third-party alternatives where we know they work.</p>
+  <h2>Ads</h2>
+  <p>There are no display ads yet. If we add them, they will be marked <em>"Advertisement"</em>. There will be no pop-ups, and we will ask for consent before any personalised ads are shown.</p>
+  <h2>Support</h2>
+  <p>You can tip us on <a href={SITE.kofi} rel="noopener">Ko-fi</a>. Tips do not unlock anything.</p>
+  <h2>What we never promote</h2>
+  <p>Gold selling, boosting, account trading or anything else that breaks Blizzard's Terms of Service.</p>
+</Page>

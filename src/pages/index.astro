@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import ResetClock from "../components/ResetClock.astro";
+import AddonCard from "../components/AddonCard.astro";
+import RestedXP from "../components/RestedXP.astro";
+import AdSlot from "../components/AdSlot.astro";
+import Authorship from "../components/Authorship.astro";
+import { SITE } from "../config.mjs";
+import { DAILY_ADDON } from "../data/addons.mjs";
+import { EVENTS } from "../data/events.mjs";
+import { getGuides, getPosts, fmtDate } from "../lib/content.mjs";
+
+const guides = (await getGuides()).slice(0, 6);
+const posts = (await getPosts()).slice(0, 5);
+const now = Date.now();
+const upcoming = EVENTS.filter((e) => !e.start || Date.parse(e.start) > now - 864e5).slice(0, 4);
+const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
+---
+<Base title={SITE.name} description={`${SITE.tagline}. Live raid reset countdown, first-week raid guides and a daily news digest.`} jsonld={jsonld}>
+  <div class="grid">
+    <div>
+      <h1 style="font-size:26px">{SITE.tagline}</h1>
+      <ResetClock />
+
+      <section class="card" aria-labelledby="news-h">
+        <h2 id="news-h" style="margin-top:0;font-size:19px">Latest news</h2>
+        {posts.length === 0 && <p class="mut">The first digest appears once the raids open.</p>}
+        <ul class="plain">
+          {posts.map((p) => (
+            <li>
+              <a href={`/news/${p.id}/`}><strong>{p.data.title}</strong></a>
+              <div class="badges" style="margin:4px 0 0">
+                <span class="small mut">{fmtDate(p.data.date)}</span>
+                <Authorship authorship={p.data.authorship} reviewedOn={p.data.reviewed_on} />
+                {p.data.draft && <span class="badge b-warn">DRAFT (dev only)</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="small" style="margin:8px 0 0"><a href="/news/">All news</a> · <a href="/rss.xml">RSS</a></p>
+      </section>
+
+      <AdSlot id="home-mid" w={728} h={90} />
+
+      <h2>Guides</h2>
+      <div class="cards">
+        {guides.map((g) => (
+          <a class="card stretch" href={`/guides/${g.id}/`}>
+            <span class:list={["badge", `b-${g.data.confidence}`]}>{g.data.confidence}</span>
+            <h3 style="margin-top:8px">{g.data.title}</h3>
+            <p class="mut small" style="margin:0">{g.data.description}</p>
+          </a>
+        ))}
+      </div>
+
+      <AddonCard slug={DAILY_ADDON} slot="home-daily" />
+    </div>
+
+    <aside>
+      <section class="card">
+        <h2 style="margin-top:0;font-size:18px">Coming up</h2>
+        <ul class="plain">
+          {upcoming.map((e) => (
+            <li>
+              <strong>{e.title}</strong><br />
+              <span class="small mut">{e.start ? new Date(e.start).toUTCString().slice(0, 22) + " UTC" : "date not announced"}{!e.confirmed && " · unconfirmed"}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="small" style="margin:8px 0 0"><a href="/calendar/">Calendar</a> · <a href="/calendar.ics">Subscribe (.ics)</a></p>
+      </section>
+      <RestedXP slot="home-side" variant="sidebar" banner />
+      <AdSlot id="home-side" w={300} h={600} />
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+---
+// Display ad slot. Renders nothing until ADS.enabled (plan v1.2). When enabled, it reserves its size
+// so the ad cannot shift the layout (CLS). Network code goes in the marked spot once a network is approved.
+import { ADS } from "../config.mjs";
+interface Props { id: string; w: number; h: number; mobileH?: number }
+const { id, w, h } = Astro.props;
+const show = ADS.enabled || ADS.showPlaceholders;
+---
+{show && (
+  <div class:list={["ad-slot", { ph: !ADS.enabled }]} data-promo="ad" data-slot={id} style={`width:${w}px;min-height:${h}px`} aria-label="Advertisement">
+    {ADS.enabled ? <Fragment><!-- ad network tag for slot {id} --></Fragment> : `Ad ${w}×${h} (${id})`}
+  </div>
+)}

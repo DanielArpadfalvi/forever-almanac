@@ -1,0 +1,17 @@
+---
+// "Our addon" card. Max 2 per page (checked by scripts/check-promo.mjs via data-promo="addon").
+import { addonBySlug } from "../data/addons.mjs";
+interface Props { slug: string; slot: string; why?: string }
+const { slug, slot, why } = Astro.props;
+const a = addonBySlug(slug);
+if (!a) throw new Error(`Unknown addon slug: ${slug}`);
+---
+<aside class="promo" data-promo="addon">
+  <img src={`/addons/${a.logo}.png`} alt="" width="56" height="56" loading="lazy" />
+  <div>
+    <span class="lbl">Our addon · free</span>
+    <strong>{a.name}</strong>
+    <p>{why ?? a.pitch}</p>
+    <a class="btn" href={a.page} rel="noopener" data-track={`addon:${a.slug}:${slot}`.slice(0, 40)}>Get {a.name}</a>
+  </div>
+</aside>

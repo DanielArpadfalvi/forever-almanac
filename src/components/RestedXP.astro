@@ -1,0 +1,24 @@
+---
+// RestedXP affiliate box. One per page (data-promo="affiliate"). rel="sponsored", clearly labelled.
+import { RESTEDXP } from "../config.mjs";
+interface Props { slot: string; variant?: "inline" | "sidebar" | "small"; banner?: boolean }
+const { slot, variant = "sidebar", banner = false } = Astro.props;
+// Deterministic creative per slot, so static pages don't change between builds.
+const b = RESTEDXP.banners[[...slot].reduce((n, c) => n + c.charCodeAt(0), 0) % RESTEDXP.banners.length];
+const copy = {
+  inline: { h: "Want a ready-made route?", p: "RestedXP's paid leveling guides put a step-by-step route and an in-game arrow next to your quest log. Everything on this page works without it." },
+  sidebar: { h: "Level faster with RestedXP", p: "Step-by-step leveling routes with an in-game arrow." },
+  small: { h: "Alt still leveling?", p: "RestedXP routes for 1-60." },
+}[variant];
+---
+<aside class="aff" data-promo="affiliate">
+  <span class="lbl">Affiliate link · we earn a commission</span>
+  <strong>{copy.h}</strong>
+  <p class="mut">{copy.p}</p>
+  <a class="btn" href={RESTEDXP.link} rel="sponsored noopener" target="_blank" data-track={`rxp:${slot}`.slice(0, 40)}>See RestedXP guides</a>
+  {banner && (
+    <a class="banner" href={`${RESTEDXP.link}?creative=${b.id}`} rel="sponsored noopener" target="_blank" data-track={`rxp:${slot}:${b.id}`.slice(0, 40)}>
+      <img src={b.img} alt="RestedXP leveling guides" width="300" height="342" loading="lazy" />
+    </a>
+  )}
+</aside>

@@ -1,0 +1,40 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Authorship from "../../components/Authorship.astro";
+import AddonCard from "../../components/AddonCard.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import { getPosts, fmtDate } from "../../lib/content.mjs";
+import { SITE } from "../../config.mjs";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+const jsonld = {
+  "@context": "https://schema.org", "@type": "NewsArticle", headline: p.title, description: p.description,
+  datePublished: p.date.toISOString(), author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+};
+---
+<Base title={p.title} description={p.description} jsonld={jsonld} noindex={p.draft}>
+  <p class="crumbs"><a href="/news/">News</a></p>
+  <div class="grid">
+    <article class="prose">
+      <h1>{p.title}</h1>
+      <div class="badges">
+        <span class="small mut">{fmtDate(p.date)}</span>
+        <Authorship authorship={p.authorship} reviewedOn={p.reviewed_on} />
+        {p.draft && <span class="badge b-warn">DRAFT: not published</span>}
+      </div>
+      <Content />
+      {p.related_addons.map((s, i) => <AddonCard slug={s} slot={`n-${i}`} />)}
+      <h2>Sources</h2>
+      <ul>{p.sources.map((s) => <li><a href={s} rel="nofollow noopener">{s.replace(/^https?:\/\/(www\.)?/, "").slice(0, 90)}</a></li>)}</ul>
+      <p class="small mut">Spotted an error? <a href={SITE.discord} rel="noopener">Tell us on Discord</a>. Fixes are listed in the <a href="/corrections/">corrections log</a>.</p>
+    </article>
+    <aside><AdSlot id="news-side" w={300} h={600} /></aside>
+  </div>
+</Base>

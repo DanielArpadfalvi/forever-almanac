@@ -1,0 +1,28 @@
+---
+import Page from "../layouts/Page.astro";
+---
+<Page title="AI policy" description="How Forever Almanac uses AI to draft news and guides, how facts are checked and how AI content is labelled." updated="2026-12-07">
+  <p>Some posts and guide updates are drafted by an AI agent we call <a href="/authors/almanac-agent/">Almanac Agent</a>. This page explains what it does and how you can tell.</p>
+  <h2>Labels</h2>
+  <ul>
+    <li><span class="badge b-ok">Written by Forever Workshop</span>: a person wrote it.</li>
+    <li><span class="badge b-ai">Written by Forever Workshop · AI-assisted</span>: a person is responsible for it, and AI helped with research or drafting.</li>
+    <li><span class="badge b-ai">Written by AI · reviewed by a human</span>: the agent wrote it, and a person checked the facts and approved it before publishing.</li>
+    <li><span class="badge b-warn">Written by AI from official sources · not yet human-reviewed</span>: only for the short daily digest, and only once the agent has a clean track record. Every claim in it links to an official source.</li>
+  </ul>
+  <h2>How a draft is checked</h2>
+  <ol>
+    <li>The agent may only use sources from an approved list, and it cites a source for every claim.</li>
+    <li>A second, separate check ties every number, name and date to its source. Claims it cannot tie to a source are removed or marked "unverified".</li>
+    <li>It checks specifically for information from older versions of the game: Forever reworked many zones and encounters, and older data is the most common error.</li>
+    <li>A person reviews the draft and approves it. Nothing in our guides is ever published automatically.</li>
+  </ol>
+  <h2>What the agent does not do</h2>
+  <ul>
+    <li>Copy text from other sites. Summaries are short and link to the original.</li>
+    <li>Place affiliate links or addon recommendations. Those come from fixed page templates.</li>
+    <li>Write more than a handful of posts a week. We would rather publish less and get it right.</li>
+  </ul>
+  <h2>Mistakes</h2>
+  <p>Every correction is listed in the <a href="/corrections/">corrections log</a> with a date.</p>
+</Page>

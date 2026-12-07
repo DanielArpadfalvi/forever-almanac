@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getGuides } from "../../lib/content.mjs";
+const guides = await getGuides();
+const groups = [
+  ["raids", "Raids"],
+  ["leveling", "Leveling"],
+  ["professions", "Professions"],
+  ["reputation", "Reputation"],
+  ["classes", "Classes"],
+];
+---
+<Base title="WoW: Forever Guides" description="WoW: Forever guides: raids, leveling, professions, reputation and classes, each with a last-verified date and a changelog.">
+  <h1>Guides</h1>
+  <p class="mut">Every guide shows the patch it was checked against, a "last verified" date and a changelog. Anything we could not confirm is marked as unverified.</p>
+  {groups.map(([topic, label]) => {
+    const list = guides.filter((g) => g.data.topics[0] === topic);
+    return (
+      <section>
+        <h2>{label}</h2>
+        {list.length === 0 ? <p class="mut small">Coming soon.</p> : (
+          <div class="cards">
+            {list.map((g) => (
+              <a class="card stretch" href={`/guides/${g.id}/`}>
+                <span class:list={["badge", `b-${g.data.confidence}`]}>{g.data.confidence}</span>
+                <h3 style="margin-top:8px">{g.data.title}</h3>
+                <p class="mut small" style="margin:0">{g.data.description}</p>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  })}
+</Base>

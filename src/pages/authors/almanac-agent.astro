@@ -1,0 +1,12 @@
+---
+import Page from "../../layouts/Page.astro";
+---
+<Page title="Almanac Agent (AI)" description="Almanac Agent is the AI that drafts Forever Almanac's daily news digest. What it is, what it reads and who approves its work.">
+  <p><strong>Almanac Agent is an AI, not a person.</strong> It drafts the daily news digest and suggests updates to guides when a patch or hotfix changes something.</p>
+  <ul>
+    <li><strong>Model:</strong> Claude (Anthropic), called from a scheduled job.</li>
+    <li><strong>Reads:</strong> Blizzard's official news and blue posts. Community news feeds only tell it what people are talking about. A claim from those feeds needs an official source before it is used.</li>
+    <li><strong>Approved by:</strong> a Forever Workshop team member, before anything goes live.</li>
+  </ul>
+  <p>Read the full <a href="/ai-policy/">AI policy</a>.</p>
+</Page>

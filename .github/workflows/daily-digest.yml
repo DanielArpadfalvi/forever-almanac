@@ -1,0 +1,73 @@
+# Daily news digest: fetch feeds, let the AI agent draft a digest, open a PR for human review.
+# Nothing is published automatically: the post is created with `draft: true`, and Cloudflare Pages
+# only builds what is merged into main. Needs the repository secret ANTHROPIC_API_KEY.
+# The workflow lives at forever-almanac/.github/workflows/; if forever-almanac is not the repo root, move it.
+name: daily-digest
+
+on:
+  schedule:
+    - cron: "30 6 * * *" # 06:30 UTC, after the EU morning
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check for API key
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          echo "ok=$HAS_KEY" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_KEY" != "true" ]; then echo "::notice::ANTHROPIC_API_KEY secret is not set; skipping the digest."; fi
+      - if: steps.key.outputs.ok == 'true'
+        run: npm ci
+      - name: Fetch feeds
+        if: steps.key.outputs.ok == 'true'
+        run: node scripts/fetch-feeds.mjs --force
+      - name: Draft digest
+        if: steps.key.outputs.ok == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/draft-digest.mjs
+      - name: Open PR if a draft was written
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE=$(date -u +%F)
+          FILE="src/content/posts/${DATE}-daily.md"
+          if [ ! -f "$FILE" ]; then echo "No draft today."; exit 0; fi
+          git config user.name "almanac-agent[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "digest/${DATE}"
+          git add "$FILE"
+          git commit -m "Daily digest draft ${DATE}"
+          git push -u origin "digest/${DATE}"
+          {
+            echo "AI-drafted daily digest for ${DATE}. **Review before merging:**"
+            echo ""
+            echo "1. Open every source link and check each bullet against it."
+            echo "2. Set \`draft: false\` and \`reviewed_on: ${DATE}\` in the frontmatter."
+            echo "3. Merge. If you have no time today, close the PR: nothing goes live."
+            echo ""
+            echo "Fact-check report (kept/dropped bullets):"
+            echo '```json'
+            head -c 6000 "data/digest-report-${DATE}.json"
+            echo '```'
+          } > pr-body.md
+          gh pr create --title "Daily digest ${DATE}" --body-file pr-body.md --base main

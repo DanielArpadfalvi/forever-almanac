@@ -1,0 +1,27 @@
+---
+import Page from "../layouts/Page.astro";
+import { SITE } from "../config.mjs";
+---
+<Page title="Privacy" description="What data Forever Almanac collects (very little), why, and who processes it." updated="2026-12-07">
+  <p class="stale small">Draft. The data controller's contact details must be filled in before the site goes live.</p>
+  <h2>Short version</h2>
+  <p>We set no cookies and run no tracking that identifies you. We count page views and clicks in aggregate.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Page views:</strong> Cloudflare Web Analytics, which is cookie-free and does not fingerprint visitors.</li>
+    <li><strong>Clicks on affiliate and addon links:</strong> when you click one, your browser sends us the page path, a link label (for example <code>rxp:guide-side</code>) and the time. These are stored in a database run by Supabase. We do not store your IP address, any cookie ID or anything else about you in this table.</li>
+    <li><strong>Your region choice</strong> for the reset timer is kept only in your own browser (localStorage). It is never sent to us.</li>
+  </ul>
+  <h2>Processors</h2>
+  <ul>
+    <li>Cloudflare (hosting, analytics)</li>
+    <li>Supabase (click counts)</li>
+  </ul>
+  <p>Like any web server, these providers may keep short-lived technical logs (for example IP addresses for security). Their own privacy policies apply to those logs.</p>
+  <h2>Third-party links</h2>
+  <p>When you follow an affiliate link to RestedXP, their site and privacy policy apply from that point on.</p>
+  <h2>Ads</h2>
+  <p>There are no ads at the moment. If we add personalised ads, we will ask for your consent first and update this page.</p>
+  <h2>Your rights</h2>
+  <p>Under the GDPR you can ask what we hold about you. Because we store nothing that identifies you, there is usually nothing to show. You can contact us on <a href={SITE.discord} rel="noopener">Discord</a>.</p>
+</Page>

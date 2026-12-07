@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import Authorship from "../../components/Authorship.astro";
+import { getPosts, fmtDate } from "../../lib/content.mjs";
+const posts = await getPosts();
+const label = { daily: "Daily digest", weekly: "Week in Forever", article: "Article" };
+---
+<Base title="WoW: Forever News" description="Daily WoW: Forever news digest and articles: patch notes, hotfixes and events, each linked to its source.">
+  <h1>News</h1>
+  <p class="mut">Short summaries with a link to the original source. Many posts are drafted by our AI agent and checked by a human before they go live: see the <a href="/ai-policy/">AI policy</a>.</p>
+  {posts.length === 0 && <p>No posts yet.</p>}
+  <ul class="plain">
+    {posts.map((p) => (
+      <li>
+        <span class="small mut">{fmtDate(p.data.date)} · {label[p.data.kind]}</span><br />
+        <a href={`/news/${p.id}/`}><strong>{p.data.title}</strong></a>
+        <p class="mut small" style="margin:2px 0 4px">{p.data.description}</p>
+        <div class="badges" style="margin:0">
+          <Authorship authorship={p.data.authorship} reviewedOn={p.data.reviewed_on} />
+          {p.data.draft && <span class="badge b-warn">DRAFT (dev only)</span>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

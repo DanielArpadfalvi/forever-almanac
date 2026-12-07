@@ -1,0 +1,80 @@
+---
+import { RAIDS, REGIONS, RESETS_VERIFIED, RAIDS_OPEN_UTC } from "../data/resets.mjs";
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const data = { regions: REGIONS, open: RAIDS_OPEN_UTC };
+---
+<section class="card reset-clock" aria-labelledby="rc-h">
+  <h2 id="rc-h" style="margin-top:0;font-size:19px">Raid reset</h2>
+  <div class="badges">
+    <span class="badge b-auto">Computed live</span>
+    {RESETS_VERIFIED ? <span class="badge b-ok">Verified in game</span> : <span class="badge b-early">Reported times, verify on Dec 9</span>}
+    <label class="small mut">Region
+      <select data-region>
+        {REGIONS.map((r) => <option value={r.id}>{r.label}</option>)}
+      </select>
+    </label>
+  </div>
+  <p class="small mut" data-open-note hidden>Raids unlock in <b data-open-left></b> (Dec 9, 3:00 pm PST, all regions).</p>
+  <div class="resets">
+    {RAIDS.map((r) => (
+      <div class="reset">
+        <span>{r.name} <span class="mut">({r.size})</span></span>
+        <b data-left>–</b>
+        <span class="small mut" data-at></span>
+      </div>
+    ))}
+  </div>
+  {!compact && <p class="small mut" style="margin:10px 0 0">All raids in a region are reported to reset at the same weekly time. <a href="/calendar/">Add resets to your calendar</a>.</p>}
+  <noscript><p class="small">Weekly reset: Americas Tuesday 07:00 PT, Europe Wednesday 05:00 CET, Korea/Taiwan Thursday 08:00 KST.</p></noscript>
+</section>
+<script is:inline define:vars={{ data }}>
+  (function () {
+    var root = document.querySelector(".reset-clock");
+    var sel = root.querySelector("[data-region]");
+    var saved = null;
+    try { saved = localStorage.getItem("fa-region"); } catch (_) {}
+    var zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
+    if (saved) sel.value = saved;
+    else if (/^(Europe|Africa)\//.test(zone)) sel.value = "eu";
+    else if (/Seoul|Taipei/.test(zone)) sel.value = "kr";
+    sel.addEventListener("change", function () { try { localStorage.setItem("fa-region", sel.value); } catch (_) {} tick(); });
+
+    // Offset (ms) of a time zone at a given instant, via Intl (handles DST).
+    function tzOffset(tz, date) {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(date);
+      var m = {}; p.forEach(function (x) { m[x.type] = x.value; });
+      return Date.UTC(+m.year, +m.month - 1, +m.day, +m.hour, +m.minute, +m.second) - Math.floor(date.getTime() / 1000) * 1000;
+    }
+    function nextReset(r, now) {
+      for (var d = 0; d <= 7; d++) {
+        var guess = new Date(now.getTime() + d * 864e5);
+        var off = tzOffset(r.tz, guess);
+        var local = new Date(guess.getTime() + off);
+        if (local.getUTCDay() !== r.weekday) continue;
+        var t = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), r.hour, r.minute) - off;
+        if (t > now.getTime()) return new Date(t);
+      }
+      return new Date(now.getTime() + 7 * 864e5);
+    }
+    function fmt(ms) {
+      var s = Math.max(0, Math.floor(ms / 1000));
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      return (d ? d + "d " : "") + h + "h " + m + "m";
+    }
+    function tick() {
+      var now = new Date();
+      var r = data.regions.find(function (x) { return x.id === sel.value; }) || data.regions[0];
+      var open = new Date(data.open);
+      var note = root.querySelector("[data-open-note]");
+      note.hidden = now >= open;
+      if (now < open) root.querySelector("[data-open-left]").textContent = fmt(open - now);
+      var next = nextReset(r, now < open ? open : now);
+      var at = next.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      root.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = fmt(next - now); });
+      root.querySelectorAll("[data-at]").forEach(function (el) { el.textContent = "Next reset: " + at + " (your time)"; });
+    }
+    tick(); setInterval(tick, 30000);
+  })();
+</script>

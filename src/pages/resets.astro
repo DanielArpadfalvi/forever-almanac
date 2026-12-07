@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import ResetClock from "../components/ResetClock.astro";
+import AdSlot from "../components/AdSlot.astro";
+import { REGIONS, RESETS_VERIFIED } from "../data/resets.mjs";
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+---
+<Base title="WoW: Forever Raid Reset Timer" description="Live countdown to the WoW: Forever weekly raid reset for the Americas, Europe and Korea/Taiwan: The Barrow Deeps, Hyjal Summit and Onyxia's Lair.">
+  <h1>Raid reset timer</h1>
+  <p class="mut">Pick your region. The countdown runs in your browser and shows the next reset in your own time zone.</p>
+  <ResetClock />
+  <section class="prose">
+    <h2>Weekly reset by region</h2>
+    <table>
+      <thead><tr><th>Region</th><th>Reset (local server time)</th></tr></thead>
+      <tbody>
+        {REGIONS.map((r) => <tr><td>{r.label}</td><td>{days[r.weekday]} {String(r.hour).padStart(2, "0")}:{String(r.minute).padStart(2, "0")} ({r.tz})</td></tr>)}
+      </tbody>
+    </table>
+    {!RESETS_VERIFIED && <p class="stale">These times are reported by third-party sites citing Blizzard. We will confirm them in game after the first reset on December 15–16.</p>}
+    <h2>First week</h2>
+    <p>The raids unlock at the same moment in every region (reported as December 9, 3:00 pm PST). Because resets are regional, the first Americas lockout lasts about 5 days and 16 hours and ends on Tuesday, December 15.</p>
+    <h2>Check your own lockout</h2>
+    <p>Type <code>/raidinfo</code> in game. It lists every raid you are saved to and the time left.</p>
+  </section>
+  <AdSlot id="resets-bottom" w={728} h={90} />
+</Base>
