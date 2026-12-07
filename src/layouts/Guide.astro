@@ -5,8 +5,7 @@ import RestedXP from "../components/RestedXP.astro";
 import AdSlot from "../components/AdSlot.astro";
 import Authorship from "../components/Authorship.astro";
 import { SITE } from "../config.mjs";
-import Landscape from "../components/Landscape.astro";
-import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
 import { guideArt } from "../lib/guide-art.mjs";
 import { ADDONS } from "../data/addons.mjs";
 
@@ -35,25 +34,15 @@ const jsonld = [
 ];
 ---
 <Base title={g.title} description={g.description} jsonld={jsonld}>
-  <section slot="hero" class:list={["hero page-hero", `raid-${art.accent}`]} aria-labelledby="g-h">
-    <Landscape glow={art.glow} moon={false} tree={false} />
-    <div class="wrap">
-      <p class="crumbs"><a href="/guides/">Guides</a>{crumbs.map((c: string, i: number) => <> › <a href={`/guides/${crumbs.slice(0, i + 1).join("/")}/`}>{c.replace(/-/g, " ")}</a></>)}</p>
-      <div class="ph-row">
-        <div>
-          <span class="eyebrow">{g.topics.includes("raids") ? "Raid guide" : "Guide"} · WoW: Forever</span>
-          <h1 id="g-h">{g.title}</h1>
-          <p class="lead">{g.description}</p>
-          <div class="badges">
-            <span class:list={["badge", `b-${g.confidence}`]}>{g.confidence} · patch {g.patch}</span>
-            <Authorship authorship={g.authorship} />
-            <span class="small mut">Last verified {lastVerified.toISOString().slice(0, 10)}{g.changelog.length > 0 && <> · <a href="#changelog">changelog</a></>}</span>
-          </div>
-        </div>
-        <Icon name={art.icon as any} class="ph-emblem" />
-      </div>
+  <PageHero slot="hero" title={g.title} lead={g.description} icon={art.icon} accent={`raid-${art.accent}`}
+    eyebrow={`${g.topics.includes("raids") ? "Raid guide" : "Guide"} · WoW: Forever`}
+    crumbs={[{ href: "/guides/", label: "Guides" }, ...crumbs.map((c: string, i: number) => ({ href: `/guides/${crumbs.slice(0, i + 1).join("/")}/`, label: c.replace(/-/g, " ") }))]}>
+    <div class="badges">
+      <span class:list={["badge", `b-${g.confidence}`]}>{g.confidence} · patch {g.patch}</span>
+      <Authorship authorship={g.authorship} />
+      <span class="small mut">Last verified {lastVerified.toISOString().slice(0, 10)}{g.changelog.length > 0 && <> · <a href="#changelog">changelog</a></>}</span>
     </div>
-  </section>
+  </PageHero>
   <div class="grid">
     <article class="prose">
       {stale && <p class="stale">This guide was last checked against patch {g.patch} on {lastVerified.toISOString().slice(0, 10)}. Parts may be out of date.</p>}

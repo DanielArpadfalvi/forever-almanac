@@ -1,13 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
 import Authorship from "../../components/Authorship.astro";
 import { getPosts, fmtDate } from "../../lib/content.mjs";
 const posts = await getPosts();
 const label = { daily: "Daily digest", weekly: "Week in Forever", article: "Article" };
 ---
 <Base title="WoW: Forever News" description="Daily WoW: Forever news digest and articles: patch notes, hotfixes and events, each linked to its source.">
-  <h1>News</h1>
-  <p class="mut">Short summaries with a link to the original source. Many posts are drafted by our AI agent and checked by a human before they go live: see the <a href="/ai-policy/">AI policy</a>.</p>
+  <PageHero slot="hero" icon="news" accent="rare" eyebrow="News · WoW: Forever" title="News"
+    leadHtml={'Short summaries with a link to the original source. Many posts are drafted by our AI agent and checked by a human before they go live: see the <a href="/ai-policy/">AI policy</a>.'} />
+  <div style="height:24px"></div>
   {posts.length === 0 && <p>No posts yet.</p>}
   <ul class="plain">
     {posts.map((p) => (

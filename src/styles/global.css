@@ -195,3 +195,5 @@ ul.events li{display:flex;gap:12px;align-items:flex-start}
 .ph-emblem{flex:none;width:150px;height:150px;color:var(--accent-solid,var(--gold));opacity:.95;
   filter:drop-shadow(0 0 24px var(--accent-solid,var(--gold))) drop-shadow(0 0 60px color-mix(in srgb,var(--accent-solid,var(--gold)) 50%,transparent))}
 @media (max-width:760px){.ph-emblem{display:none}.page-hero .wrap{padding-bottom:30px}}
+.crumbs-spacer{height:28px}
+.page-hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}

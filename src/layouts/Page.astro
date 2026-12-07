@@ -1,12 +1,14 @@
 ---
 import Base from "./Base.astro";
-interface Props { title: string; description: string; updated?: string }
-const { title, description, updated } = Astro.props;
+import PageHero from "../components/PageHero.astro";
+interface Props { title: string; description: string; updated?: string; eyebrow?: string; icon?: any; accent?: string; lead?: string }
+const { title, description, updated, eyebrow = "Forever Almanac", icon = "scroll", accent = "gold", lead } = Astro.props;
 ---
 <Base title={title} description={description}>
-  <article class="prose">
-    <h1>{title}</h1>
-    {updated && <p class="small mut">Last updated {updated}</p>}
+  <PageHero slot="hero" title={title} lead={lead ?? description} eyebrow={eyebrow} icon={icon} accent={accent}>
+    {updated && <p class="small mut" style="margin:0">Last updated {updated}</p>}
+  </PageHero>
+  <article class="prose" style="margin-top:28px">
     <slot />
   </article>
 </Base>

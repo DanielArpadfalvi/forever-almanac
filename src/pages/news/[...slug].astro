@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
 import Authorship from "../../components/Authorship.astro";
 import AddonCard from "../../components/AddonCard.astro";
 import AdSlot from "../../components/AdSlot.astro";
@@ -20,15 +21,16 @@ const jsonld = {
 };
 ---
 <Base title={p.title} description={p.description} jsonld={jsonld} noindex={p.draft}>
-  <p class="crumbs"><a href="/news/">News</a></p>
+  <PageHero slot="hero" icon="news" accent="rare" eyebrow={({ daily: "Daily digest", weekly: "Week in Forever", article: "Article" } as any)[p.kind] ?? "News"}
+    title={p.title} lead={p.description} crumbs={[{ href: "/news/", label: "News" }]}>
+    <div class="badges">
+          <span class="small mut">{fmtDate(p.date)}</span>
+          <Authorship authorship={p.authorship} reviewedOn={p.reviewed_on} />
+          {p.draft && <span class="badge b-warn">DRAFT: not published</span>}
+        </div>
+  </PageHero>
   <div class="grid">
     <article class="prose">
-      <h1>{p.title}</h1>
-      <div class="badges">
-        <span class="small mut">{fmtDate(p.date)}</span>
-        <Authorship authorship={p.authorship} reviewedOn={p.reviewed_on} />
-        {p.draft && <span class="badge b-warn">DRAFT: not published</span>}
-      </div>
       <Content />
       {p.related_addons.map((s, i) => <AddonCard slug={s} slot={`n-${i}`} />)}
       <h2>Sources</h2>

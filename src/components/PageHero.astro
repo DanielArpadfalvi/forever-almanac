@@ -1,0 +1,33 @@
+---
+// Page header band: night landscape, eyebrow, title, lead, optional badges (default slot) and a glowing emblem.
+import Landscape from "./Landscape.astro";
+import Icon from "./Icon.astro";
+const COLORS = { gold: "#f0c674", frost: "#7fe3ff", fel: "#7dff6b", ember: "#ff7a3d", blood: "#e0405a", epic: "#b77cff", rare: "#6fb4ff" } as const;
+interface Props {
+  title: string; lead?: string; leadHtml?: string; // leadHtml: trusted, hand-written markup only eyebrow?: string; icon?: any;
+  accent?: keyof typeof COLORS | string; // a COLORS key, or a raid-* class name
+  crumbs?: { href: string; label: string }[];
+}
+const { title, lead, leadHtml, eyebrow, icon, accent = "gold", crumbs = [] } = Astro.props;
+const raid = accent.startsWith("raid-");
+const glowMap: Record<string, string> = { "raid-barrow-deeps": COLORS.fel, "raid-hyjal-summit": COLORS.ember, "raid-onyxia": COLORS.blood, "raid-leveling": COLORS.frost, "raid-all": COLORS.epic };
+const glow = raid ? glowMap[accent] ?? COLORS.gold : (COLORS as any)[accent] ?? COLORS.gold;
+const style = raid ? undefined : `--accent-solid:${glow}`;
+---
+<section class:list={["hero page-hero", raid && accent]} style={style} aria-labelledby="ph-h">
+  <Landscape glow={glow} moon={false} tree={false} />
+  <div class="wrap">
+    {crumbs.length > 0 ? (
+      <p class="crumbs">{crumbs.map((c, i) => <>{i > 0 && " › "}<a href={c.href}>{c.label}</a></>)}</p>
+    ) : <div class="crumbs-spacer" />}
+    <div class="ph-row">
+      <div>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1 id="ph-h">{title}</h1>
+        {leadHtml ? <p class="lead" set:html={leadHtml} /> : lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+      {icon && <Icon name={icon} class="ph-emblem" />}
+    </div>
+  </div>
+</section>

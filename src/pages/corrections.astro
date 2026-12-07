@@ -8,7 +8,7 @@ const fixes = guides.flatMap((g) => g.data.changelog.map((c) => ({ date: c.date,
 const retracted = (await getCollection("posts", (p) => p.data.retracted)).map((p) => ({ date: p.data.date, what: p.data.title, href: null, note: "Retracted." }));
 const all = [...fixes, ...retracted].sort((a, b) => b.date - a.date);
 ---
-<Page title="Corrections and changes" description="Every change and correction to Forever Almanac guides and news, with dates.">
+<Page icon="quill" eyebrow="Transparency" title="Corrections and changes" description="Every change and correction to Forever Almanac guides and news, with dates.">
   <p>When we fix a mistake or update a guide for a new patch, it shows up here. Found something wrong? <a href="https://discord.gg/GB6FY7TFdR" rel="noopener">Tell us on Discord</a>.</p>
   <ul>
     {all.map((c) => <li><b>{c.date.toISOString().slice(0, 10)}</b> · {c.href ? <a href={c.href}>{c.what}</a> : c.what}: {c.note}</li>)}

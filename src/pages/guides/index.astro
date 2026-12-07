@@ -1,6 +1,7 @@
 ---
 import GuideCard from "../../components/GuideCard.astro";
 import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
 import { getGuides } from "../../lib/content.mjs";
 const guides = await getGuides();
 const groups = [
@@ -12,8 +13,8 @@ const groups = [
 ];
 ---
 <Base title="WoW: Forever Guides" description="WoW: Forever guides: raids, leveling, professions, reputation and classes, each with a last-verified date and a changelog.">
-  <h1>Guides</h1>
-  <p class="mut">Every guide shows the patch it was checked against, a "last verified" date and a changelog. Anything we could not confirm is marked as unverified.</p>
+  <PageHero slot="hero" icon="book" eyebrow="Guides · WoW: Forever" title="Guides"
+    lead={'Every guide shows the patch it was checked against, a "last verified" date and a changelog. Anything we could not confirm is marked as unverified.'} />
   {groups.map(([topic, label]) => {
     const list = guides.filter((g) => g.data.topics[0] === topic);
     return (

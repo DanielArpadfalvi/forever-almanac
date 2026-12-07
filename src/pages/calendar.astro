@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import { EVENTS } from "../data/events.mjs";
 import { SITE } from "../config.mjs";
 const jsonld = EVENTS.filter((e) => e.start).map((e) => ({
@@ -10,8 +11,11 @@ const jsonld = EVENTS.filter((e) => e.start).map((e) => ({
 const webcal = new URL("/calendar.ics", Astro.site).href.replace(/^https?:/, "webcal:");
 ---
 <Base title="WoW: Forever Event Calendar" description="WoW: Forever event calendar: raid openings, resets, holidays and announced updates. Subscribe in Google or Apple Calendar." jsonld={jsonld}>
-  <h1>Event calendar</h1>
-  <p><a class="btn" href={webcal}>Subscribe (Apple / Outlook)</a> <a class="btn ghost" href="/calendar.ics">Download .ics</a></p>
+  <PageHero slot="hero" icon="calendar" accent="epic" eyebrow="Events · WoW: Forever" title="Event calendar"
+    lead="Raid openings, weekly resets, holidays and announced updates. Subscribe once and new events show up in your own calendar.">
+    <div class="ctas"><a class="btn" href={webcal}>Subscribe (Apple / Outlook)</a><a class="btn ghost" href="/calendar.ics">Download .ics</a></div>
+  </PageHero>
+  <div style="height:24px"></div>
   <p class="small mut">Google Calendar: Other calendars → From URL → paste <code>{new URL("/calendar.ics", Astro.site).href}</code></p>
   <ul class="plain prose">
     {EVENTS.map((e) => (
