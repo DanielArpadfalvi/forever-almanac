@@ -1,4 +1,5 @@
 ---
+import GuideCard from "../../components/GuideCard.astro";
 import Base from "../../layouts/Base.astro";
 import { getGuides } from "../../lib/content.mjs";
 const guides = await getGuides();
@@ -21,11 +22,7 @@ const groups = [
         {list.length === 0 ? <p class="mut small">Coming soon.</p> : (
           <div class="cards">
             {list.map((g) => (
-              <a class="card stretch" href={`/guides/${g.id}/`}>
-                <span class:list={["badge", `b-${g.data.confidence}`]}>{g.data.confidence}</span>
-                <h3 style="margin-top:8px">{g.data.title}</h3>
-                <p class="mut small" style="margin:0">{g.data.description}</p>
-              </a>
+              <GuideCard g={g} />
             ))}
           </div>
         )}

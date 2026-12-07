@@ -1,5 +1,8 @@
 ---
+import "@fontsource-variable/cinzel";
+import "@fontsource-variable/inter";
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
 import { SITE, TRACKING } from "../config.mjs";
 
 interface Props {
@@ -35,7 +38,8 @@ const track = { url: TRACKING.supabaseUrl, key: TRACKING.supabaseKey, site: TRAC
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:type" content="website" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d14" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title={`${SITE.name} news`} href="/rss.xml" />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
@@ -44,7 +48,7 @@ const track = { url: TRACKING.supabaseUrl, key: TRACKING.supabaseKey, site: TRAC
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap">
-      <a class="brand" href="/">{SITE.name}</a>
+      <a class="brand" href="/"><Icon name="logo" /><span>{SITE.name}<small>WoW: Forever companion</small></span></a>
       <nav class="nav" aria-label="Main">
         {nav.map(([href, label]) => (
           <a href={href} aria-current={path === href ? "page" : undefined}>{label}</a>
@@ -52,15 +56,17 @@ const track = { url: TRACKING.supabaseUrl, key: TRACKING.supabaseKey, site: TRAC
       </nav>
     </div>
   </header>
+  <slot name="hero" />
   <main id="main" class="wrap">
     <slot />
   </main>
   <footer class="site-foot">
+    <svg class="ornament" viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 12h44M76 12h44"/><path d="M60 2l10 10-10 10-10-10z" fill="#0b0d14"/><path d="M60 7l5 5-5 5-5-5z" fill="currentColor"/><circle cx="46" cy="12" r="2" fill="currentColor"/><circle cx="74" cy="12" r="2" fill="currentColor"/></svg>
     <div class="wrap">
-      <p>
-        <a href="/about/">About</a> · <a href="/disclosure/">How we make money</a> · <a href="/ai-policy/">AI policy</a> ·
-        <a href="/corrections/">Corrections</a> · <a href="/privacy/">Privacy</a> · <a href={SITE.discord} rel="noopener">Discord</a> ·
-        <a href={SITE.kofi} rel="noopener">Ko-fi</a> · <a href="/rss.xml">RSS</a>
+      <p class="foot-links">
+        <a href="/about/">About</a><a href="/disclosure/">How we make money</a><a href="/ai-policy/">AI policy</a>
+        <a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a><a href={SITE.discord} rel="noopener">Discord</a>
+        <a href={SITE.kofi} rel="noopener">Ko-fi</a><a href="/rss.xml">RSS</a>
       </p>
       <p>Some links are affiliate links: we may earn a commission at no extra cost to you. Addons marked "Our addon" are made by Forever Workshop, the team behind this site.</p>
       <p>World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. This is a fan site, not affiliated with or endorsed by Blizzard Entertainment.</p>

@@ -1,31 +1,36 @@
 ---
+import Icon from "./Icon.astro";
 import { RAIDS, REGIONS, RESETS_VERIFIED, RAIDS_OPEN_UTC } from "../data/resets.mjs";
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 const data = { regions: REGIONS, open: RAIDS_OPEN_UTC };
 ---
-<section class="card reset-clock" aria-labelledby="rc-h">
-  <h2 id="rc-h" style="margin-top:0;font-size:19px">Raid reset</h2>
-  <div class="badges">
-    <span class="badge b-auto">Computed live</span>
-    {RESETS_VERIFIED ? <span class="badge b-ok">Verified in game</span> : <span class="badge b-early">Reported times, verify on Dec 9</span>}
-    <label class="small mut">Region
+<section class="card framed reset-clock" aria-labelledby="rc-h">
+  <div class="head">
+    <h2 id="rc-h" class="card-title" style="margin:0">Weekly raid reset</h2>
+    <label class="small mut region">Region
       <select data-region>
         {REGIONS.map((r) => <option value={r.id}>{r.label}</option>)}
       </select>
     </label>
   </div>
-  <p class="small mut" data-open-note hidden>Raids unlock in <b data-open-left></b> (Dec 9, 3:00 pm PST, all regions).</p>
+  <div class="badges" style="margin-top:10px">
+    <span class="badge b-auto">Computed live</span>
+    {RESETS_VERIFIED ? <span class="badge b-ok">Verified in game</span> : <span class="badge b-early">Reported times, verify on Dec 9</span>}
+  </div>
+  <p class="small mut" data-open-note hidden style="margin:0">Raids unlock in <b data-open-left style="color:var(--gold)"></b> (Dec 9, 3:00 pm PST, all regions).</p>
   <div class="resets">
     {RAIDS.map((r) => (
-      <div class="reset">
-        <span>{r.name} <span class="mut">({r.size})</span></span>
+      <div class={`reset raid-${r.slug}`}>
+        <Icon name={r.slug} class="ic" />
+        <span class="name">{r.name}</span>
+        <span class="size">{r.size}-player</span>
         <b data-left>–</b>
         <span class="small mut" data-at></span>
       </div>
     ))}
   </div>
-  {!compact && <p class="small mut" style="margin:10px 0 0">All raids in a region are reported to reset at the same weekly time. <a href="/calendar/">Add resets to your calendar</a>.</p>}
+  {!compact && <p class="small mut" style="margin:14px 0 0">All raids in a region are reported to reset at the same weekly time. <a href="/calendar/">Add resets to your calendar</a>.</p>}
   <noscript><p class="small">Weekly reset: Americas Tuesday 07:00 PT, Europe Wednesday 05:00 CET, Korea/Taiwan Thursday 08:00 KST.</p></noscript>
 </section>
 <script is:inline define:vars={{ data }}>
@@ -73,7 +78,7 @@ const data = { regions: REGIONS, open: RAIDS_OPEN_UTC };
       var next = nextReset(r, now < open ? open : now);
       var at = next.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
       root.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = fmt(next - now); });
-      root.querySelectorAll("[data-at]").forEach(function (el) { el.textContent = "Next reset: " + at + " (your time)"; });
+      root.querySelectorAll("[data-at]").forEach(function (el) { el.textContent = at + " (your time)"; });
     }
     tick(); setInterval(tick, 30000);
   })();

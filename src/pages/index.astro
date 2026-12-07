@@ -1,8 +1,11 @@
 ---
+import GuideCard from "../components/GuideCard.astro";
 import Base from "../layouts/Base.astro";
 import ResetClock from "../components/ResetClock.astro";
 import AddonCard from "../components/AddonCard.astro";
 import RestedXP from "../components/RestedXP.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
 import AdSlot from "../components/AdSlot.astro";
 import Authorship from "../components/Authorship.astro";
 import { SITE } from "../config.mjs";
@@ -17,13 +20,13 @@ const upcoming = EVENTS.filter((e) => !e.start || Date.parse(e.start) > now - 86
 const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
 ---
 <Base title={SITE.name} description={`${SITE.tagline}. Live raid reset countdown, first-week raid guides and a daily news digest.`} jsonld={jsonld}>
-  <div class="grid">
+  <Hero slot="hero" />
+  <div class="grid" style="margin-top:0">
     <div>
-      <h1 style="font-size:26px">{SITE.tagline}</h1>
       <ResetClock />
 
       <section class="card" aria-labelledby="news-h">
-        <h2 id="news-h" style="margin-top:0;font-size:19px">Latest news</h2>
+        <h2 id="news-h" class="card-title"><Icon name="news" class="ti" />Latest news</h2>
         {posts.length === 0 && <p class="mut">The first digest appears once the raids open.</p>}
         <ul class="plain">
           {posts.map((p) => (
@@ -45,11 +48,7 @@ const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SIT
       <h2>Guides</h2>
       <div class="cards">
         {guides.map((g) => (
-          <a class="card stretch" href={`/guides/${g.id}/`}>
-            <span class:list={["badge", `b-${g.data.confidence}`]}>{g.data.confidence}</span>
-            <h3 style="margin-top:8px">{g.data.title}</h3>
-            <p class="mut small" style="margin:0">{g.data.description}</p>
-          </a>
+          <GuideCard g={g} />
         ))}
       </div>
 
@@ -58,14 +57,18 @@ const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SIT
 
     <aside>
       <section class="card">
-        <h2 style="margin-top:0;font-size:18px">Coming up</h2>
-        <ul class="plain">
-          {upcoming.map((e) => (
-            <li>
-              <strong>{e.title}</strong><br />
-              <span class="small mut">{e.start ? new Date(e.start).toUTCString().slice(0, 22) + " UTC" : "date not announced"}{!e.confirmed && " · unconfirmed"}</span>
-            </li>
-          ))}
+        <h2 class="card-title"><Icon name="calendar" class="ti" />Coming up</h2>
+        <ul class="plain events">
+          {upcoming.map((e) => {
+            const d = e.start ? new Date(e.start) : null;
+            return (
+              <li>
+                <span class="date-chip">{d ? <><b>{d.getUTCDate()}</b><span>{d.toLocaleString("en", { month: "short", timeZone: "UTC" })}</span></> : <><b>?</b><span>TBA</span></>}</span>
+                <span><strong>{e.title}</strong><br />
+                <span class="small mut">{d ? d.toUTCString().slice(17, 22) + " UTC" : "date not announced"}{!e.confirmed && " · unconfirmed"}</span></span>
+              </li>
+            );
+          })}
         </ul>
         <p class="small" style="margin:8px 0 0"><a href="/calendar/">Calendar</a> · <a href="/calendar.ics">Subscribe (.ics)</a></p>
       </section>

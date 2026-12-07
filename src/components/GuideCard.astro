@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+interface Props { g: any }
+const { g } = Astro.props;
+const last = g.id.split("/").pop();
+const art = ["barrow-deeps", "hyjal-summit", "onyxia", "leveling"].includes(last) ? last : g.id === "raids" ? "raids" : g.data.topics.includes("leveling") ? "leveling" : "raids";
+const accent = art === "raids" ? "all" : art;
+---
+<a class:list={["card stretch guide-card", `raid-${accent}`]} href={`/guides/${g.id}/`}>
+  <div class="art"><Icon name={art as any} /></div>
+  <span class:list={["badge", `b-${g.data.confidence}`]}>{g.data.confidence}</span>
+  <h3 style="margin-top:10px">{g.data.title}</h3>
+  <p class="mut small" style="margin:0">{g.data.description}</p>
+</a>
