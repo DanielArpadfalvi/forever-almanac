@@ -118,6 +118,8 @@ export const ADDONS = [
     pitch: "Who in the group has a soulstone, from whom and for how long.", topics: ["raids", "dungeons"] },
   { slug: "tradebook", name: "Tradebook", logo: "tradebook", page: `${WS}/tradebook`, curseforge: null,
     pitch: "A log of your trades: with whom, what you gave and what you got.", topics: ["gold", "professions"] },
+  { slug: "guildwise", name: "Guildwise", logo: "guildwise", page: `${WS}/guildwise`, curseforge: null,
+    pitch: "What happened in the guild while you were away.", topics: ["fun", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
