@@ -3,6 +3,7 @@ title: "Pre-launch class changes: what Blizzard changed before Forever went live
 description: "Blizzard's November 4 developer note moved several classes before launch. Here is what changed, what Blizzard said about tuning going forward, and how to check it in game."
 date: 2026-12-08
 kind: article
+categories: [classes]
 authorship: ai-assisted
 draft: false
 sources:

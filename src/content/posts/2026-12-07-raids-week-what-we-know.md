@@ -3,6 +3,7 @@ title: "Forever raids open December 9: what is confirmed and what is not"
 description: "Three raids, one global unlock and a reset that is shorter in the Americas the first week. A check of what is confirmed before raid night."
 date: 2026-12-07
 kind: article
+categories: [raids]
 authorship: ai-reviewed
 draft: true
 related_addons: [muster, watchers-ledger]

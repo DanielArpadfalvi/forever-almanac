@@ -3,6 +3,7 @@ title: "What it costs to train 1 to 60 in Forever: about 206 gold"
 description: "Blizzard's November 4 note says training class abilities from level 1 to 60 costs 206 to 207 gold for every class. Plus the starting-zone respawn change and a leveling budget."
 date: 2026-12-08
 kind: article
+categories: [leveling, economy]
 authorship: ai-assisted
 draft: false
 sources:

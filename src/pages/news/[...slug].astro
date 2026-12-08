@@ -25,7 +25,7 @@ const jsonld = {
     title={p.title} lead={p.description} crumbs={[{ href: "/news/", label: "News" }]}>
     <div class="badges">
           <span class="small mut">{fmtDate(p.date)}</span>
-          <Authorship authorship={p.authorship} reviewedOn={p.reviewed_on} />
+          <Authorship authorship={p.authorship} reviewedOn={p.reviewed_on} subtle />
           {p.draft && <span class="badge b-warn">DRAFT: not published</span>}
         </div>
   </PageHero>

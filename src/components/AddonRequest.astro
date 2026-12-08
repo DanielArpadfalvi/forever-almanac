@@ -1,0 +1,66 @@
+---
+// Addon request box (home page). No backend: the form opens a pre-filled GitHub issue form in the
+// forever-workshop repo (template addon-request.yml), and the list shows the open requests by 👍 count,
+// read from the public GitHub API in the visitor's browser.
+import Icon from "./Icon.astro";
+import { SITE } from "../config.mjs";
+const repo = "DanielArpadfalvi/forever-workshop";
+const areas = ["Classes & combat", "Professions", "Raids & dungeons", "Leveling & questing", "PvP", "Reputation",
+  "Gold & economy", "Hardcore", "Interface & quality of life", "Other"];
+---
+<section class="card addon-req" id="addon-request" aria-labelledby="req-h" data-repo={repo}>
+  <h2 id="req-h" class="card-title"><Icon name="addon" class="ti" />Addon requests</h2>
+  <p class="mut" style="margin-top:0">Missing an addon in Forever? Tell us what it should do. <a href="https://forever-workshop.pages.dev">Forever Workshop</a> builds free addons, and the most wanted requests are built first.</p>
+  <form class="req-form">
+    <label>Addon idea
+      <input name="title" required maxlength="80" placeholder="e.g. Arena and battleground history" />
+    </label>
+    <label>What should it do?
+      <textarea name="idea" required rows="3" maxlength="1500" placeholder="The problem it solves, and how you would use it in game."></textarea>
+    </label>
+    <label>Area
+      <select name="area">{areas.map((a) => <option>{a}</option>)}</select>
+    </label>
+    <div class="req-actions">
+      <button type="submit" class="btn">Send request</button>
+      <span class="small mut">Opens a pre-filled form on GitHub (free account needed). No account? Post it on our <a href={SITE.discord} rel="noopener">Discord</a>.</span>
+    </div>
+  </form>
+  <h3 class="req-list-h">Most wanted</h3>
+  <ol class="req-list"><li class="mut small">Loading requests…</li></ol>
+  <p class="small" style="margin:8px 0 0"><a href={`https://github.com/${repo}/issues?q=is%3Aissue+label%3Aaddon-request+sort%3Areactions-%2B1-desc`} rel="noopener">All requests</a> · add a 👍 to the ones you want</p>
+</section>
+<script is:inline>
+  (() => {
+    const box = document.getElementById("addon-request");
+    if (!box) return;
+    const repo = box.dataset.repo;
+    box.querySelector(".req-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const u = new URL(`https://github.com/${repo}/issues/new`);
+      u.searchParams.set("template", "addon-request.yml");
+      u.searchParams.set("labels", "addon-request");
+      u.searchParams.set("title", "[Request] " + String(f.get("title")).trim());
+      u.searchParams.set("idea", String(f.get("idea")).trim());
+      u.searchParams.set("area", String(f.get("area")));
+      window.open(u.toString(), "_blank", "noopener");
+    });
+    const list = box.querySelector(".req-list");
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    fetch(`https://api.github.com/repos/${repo}/issues?labels=addon-request&state=all&per_page=50`, { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((items) => {
+        items = items.filter((i) => !i.pull_request && i.state_reason !== "not_planned")
+          .sort((a, b) => (b.reactions?.["+1"] || 0) - (a.reactions?.["+1"] || 0) || b.created_at.localeCompare(a.created_at))
+          .slice(0, 6);
+        if (!items.length) { list.innerHTML = '<li class="mut small" style="list-style:none;margin-left:-22px">No requests yet. Be the first!</li>'; return; }
+        list.innerHTML = items.map((i) => {
+          const t = esc(i.title.replace(/^\[Request\]\s*/i, ""));
+          const done = i.state === "closed" ? ' <span class="req-done">built</span>' : "";
+          return `<li><a href="${esc(i.html_url)}" rel="noopener">${t}</a>${done}<span class="req-votes" title="👍 votes">👍 ${i.reactions?.["+1"] || 0}</span></li>`;
+        }).join("");
+      })
+      .catch(() => { list.innerHTML = '<li class="mut small">The list could not be loaded right now. <a href="https://github.com/' + repo + '/issues?q=label%3Aaddon-request">See the requests on GitHub</a>.</li>'; });
+  })();
+</script>

@@ -249,3 +249,48 @@ ul.events li{display:flex;gap:12px;align-items:flex-start}
 .pc-foot{margin-top:auto}
 .prose{overflow-wrap:break-word}.prose li a{overflow-wrap:anywhere;word-break:break-word}.prose ul,.prose ol{padding-left:22px}
 @media (max-width:400px){.addon-pair{grid-template-columns:minmax(0,1fr)}}
+
+/* news: filter chips + tiles */
+.authorship-subtle{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--line2)}
+.authorship-subtle:hover{color:var(--text)}
+.news-filter{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.chip{--c:var(--gold);font:600 13px/1 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+.chip span{color:var(--mut);font-weight:500;margin-left:4px}
+.chip:hover{border-color:var(--c)}
+.chip.is-on{background:color-mix(in srgb,var(--c) 20%,var(--panel));border-color:var(--c);color:#fff}
+.chip.is-on span{color:inherit}
+.news-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.news-tile{margin:0;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--c);transition:transform .2s,border-color .2s,box-shadow .2s}
+.news-tile[hidden]{display:none}
+.news-tile:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+.news-tile:focus-within{box-shadow:var(--glow)}
+.news-tile h3{margin:0;font-size:18px;line-height:1.35}
+.news-tile .tile-link{color:#f6e3b4;text-decoration:none}
+.news-tile .tile-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.news-tile:hover .tile-link{color:var(--gold)}
+.news-tile .desc{margin:0;color:#c9c5ba;font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.news-tile .meta{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.news-tile .meta .sep{margin:0 2px}
+.news-tile .flags{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.news-tile .meta a{position:relative;z-index:1}
+.flag{font:700 10.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:4px;padding:5px 8px}
+.flag:hover{background:color-mix(in srgb,var(--c) 28%,transparent)}
+
+/* addon requests (home) */
+.addon-req{margin-top:28px}
+.req-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.req-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.req-form label:nth-of-type(2){grid-column:1/-1;grid-row:2}
+.req-form input,.req-form textarea,.req-form select{font:400 15px/1.4 var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px}
+.req-form input:focus,.req-form textarea:focus,.req-form select:focus{outline:2px solid var(--gold3);border-color:var(--gold3)}
+.req-form textarea{resize:vertical}
+.req-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.req-actions .btn{border:0;cursor:pointer;font-weight:700}
+@media (max-width:640px){.req-form{grid-template-columns:1fr}}
+.req-list-h{margin:22px 0 8px;font-size:16px}
+.req-list{margin:0;padding-left:22px}
+.req-list li{padding:6px 0;border-bottom:1px solid var(--line)}
+.req-list li:last-child{border-bottom:0}
+.req-votes{float:right;color:var(--mut);font-size:13px}
+.req-done{font:700 10px/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--green);border:1px solid var(--green);border-radius:4px;padding:2px 5px;margin-left:6px}

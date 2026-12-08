@@ -8,6 +8,8 @@ import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
 import AdSlot from "../components/AdSlot.astro";
 import Authorship from "../components/Authorship.astro";
+import AddonRequest from "../components/AddonRequest.astro";
+import { CATEGORIES } from "../lib/categories.mjs";
 import { SITE } from "../config.mjs";
 import { DAILY_ADDON } from "../data/addons.mjs";
 import { EVENTS } from "../data/events.mjs";
@@ -31,10 +33,12 @@ const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SIT
         <ul class="plain">
           {posts.map((p) => (
             <li>
+              
               <a href={`/news/${p.id}/`}><strong>{p.data.title}</strong></a>
               <div class="badges" style="margin:4px 0 0">
+                {p.data.categories.map((c) => <a class="flag" href={`/news/?cat=${c}`} style={`--c:${CATEGORIES[c].color}`}>{CATEGORIES[c].label}</a>)}
                 <span class="small mut">{fmtDate(p.data.date)}</span>
-                <Authorship authorship={p.data.authorship} reviewedOn={p.data.reviewed_on} />
+                <Authorship authorship={p.data.authorship} reviewedOn={p.data.reviewed_on} subtle />
                 {p.data.draft && <span class="badge b-warn">DRAFT (dev only)</span>}
               </div>
             </li>
@@ -51,6 +55,8 @@ const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SIT
           <GuideCard g={g} />
         ))}
       </div>
+
+      <AddonRequest />
 
       <AddonCard slug={DAILY_ADDON} slot="home-daily" variant="featured" />
     </div>

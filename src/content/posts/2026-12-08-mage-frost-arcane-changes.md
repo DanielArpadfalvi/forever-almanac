@@ -3,6 +3,7 @@ title: "Mage changes before launch: Frost hits harder, Arcane costs less"
 description: "Pre-launch mage changes: Frost Blast removed, Ice Lance and Arcane Blast reworked. Sources, unofficial caveats and a checklist for testing them on your own mage."
 date: 2026-12-08
 kind: article
+categories: [classes]
 authorship: ai-assisted
 draft: false
 sources:

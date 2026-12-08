@@ -1,5 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { CATEGORY_KEYS } from "./lib/categories.mjs";
 
 // Authorship: "human" = written by Forever Workshop; "ai-reviewed" = AI draft, approved by a human;
 // "ai-auto" = AI from official sources, not yet human-reviewed (only allowed for kind=daily, plan 4.3).
@@ -33,6 +34,7 @@ const posts = defineCollection({
     description: z.string().max(200),
     date: z.coerce.date(),
     kind: z.enum(["daily", "weekly", "article"]),
+    categories: z.array(z.enum(CATEGORY_KEYS as [string, ...string[]])).min(1).default(["general"]),
     authorship,
     reviewed_by: z.string().optional(),
     reviewed_on: z.coerce.date().optional(),

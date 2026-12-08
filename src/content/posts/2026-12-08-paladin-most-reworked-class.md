@@ -3,6 +3,7 @@ title: "Why Paladins were the most reworked class before launch"
 description: "The unofficial October patch data calls the Paladin the most reworked class. Here are the removals, the Righteous Fury changes behind that verdict, and what they mean for tanks and healers."
 date: 2026-12-08
 kind: article
+categories: [classes]
 authorship: ai-assisted
 draft: false
 sources:

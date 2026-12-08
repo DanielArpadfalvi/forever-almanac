@@ -3,6 +3,7 @@ title: "Priest: Shadow Word: Death got its self-damage raised to 30%"
 description: "The Shadow Word: Death self-damage rose from 10% to 30% of maximum health before launch. The unofficial tracker calls it the class's only real nerf. What it means in a fight."
 date: 2026-12-08
 kind: article
+categories: [classes]
 authorship: ai-assisted
 draft: false
 sources:

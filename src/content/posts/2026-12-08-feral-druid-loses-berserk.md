@@ -3,6 +3,7 @@ title: "Feral druids lose Berserk, and gain a bigger threat bonus"
 description: "The unofficial October 30 patch data says Feral Druids lose their only major cooldown, while the November note raised their threat and damage values. What it means for tanks and cats."
 date: 2026-12-08
 kind: article
+categories: [classes]
 authorship: ai-assisted
 draft: false
 sources:

@@ -3,6 +3,7 @@ title: "Campsite recipes and the account-wide certification title"
 description: "Each profession gets three campsite recipes, the first at skill 20. Six professions can earn an account-wide certification title at skill 300. How to plan for both."
 date: 2026-12-08
 kind: article
+categories: [professions]
 authorship: ai-assisted
 draft: false
 sources:

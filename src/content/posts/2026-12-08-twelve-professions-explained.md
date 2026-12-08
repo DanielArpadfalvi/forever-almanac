@@ -3,6 +3,7 @@ title: "Forever's 12 professions: the lists, the limits and the skill tiers"
 description: "Nine primary and three secondary professions, a five-profession cap, and four skill tiers from Apprentice to Artisan. A full guide to choosing and leveling your professions."
 date: 2026-12-08
 kind: article
+categories: [professions]
 authorship: ai-assisted
 draft: false
 sources:

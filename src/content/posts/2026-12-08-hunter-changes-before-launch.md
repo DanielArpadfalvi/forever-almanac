@@ -3,6 +3,7 @@ title: "Hunter changes before launch: Aimed Shot, traps and Arcane Shot"
 description: "Blizzard's November 4 note raised Aimed Shot damage, changed Arcane Shot, and put all traps on one shared cooldown. What it means for your rotation, and how to check it."
 date: 2026-12-08
 kind: article
+categories: [classes]
 authorship: ai-assisted
 draft: false
 sources:

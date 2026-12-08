@@ -3,6 +3,7 @@ title: "Hardcore mode: designed in from the start, but not at launch"
 description: "Blizzard's BlizzCon panel said Forever was designed with Hardcore in mind, but the ruleset will arrive after launch, with no date given. What the devs said, and how to prepare."
 date: 2026-12-08
 kind: article
+categories: [hardcore]
 authorship: ai-assisted
 draft: false
 sources:
