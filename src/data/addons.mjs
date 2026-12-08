@@ -88,6 +88,8 @@ export const ADDONS = [
     pitch: "A note at login when mail with items or gold is about to expire on any of your characters.", topics: ["gold", "professions"] },
   { slug: "runlog", name: "Runlog", logo: "runlog", page: `${WS}/runlog`, curseforge: null,
     pitch: "Times every dungeon run with the XP, XP per hour, money and deaths, and compares your dungeons.", topics: ["leveling", "dungeons"] },
+  { slug: "skillcap", name: "Skillcap", logo: "skillcap", page: `${WS}/skillcap`, curseforge: null,
+    pitch: "A note out of combat before a profession hits its 75/150/225 cap, with the rank to learn next and the level it needs.", topics: ["professions", "leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
