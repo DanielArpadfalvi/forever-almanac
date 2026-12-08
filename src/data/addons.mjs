@@ -168,5 +168,10 @@ export const ADDONS = [
 
 export const addonBySlug = (slug) => ADDONS.find((a) => a.slug === slug);
 
-// Newest daily addon, shown on the home page. Update together with DAILY-PIPELINE.
-export const DAILY_ADDON = "watchers-ledger";
+// CurseForge download counts, same snapshot as forever-workshop.pages.dev (2026-12-08). Refresh together with it.
+export const DOWNLOADS = { asOf: "2026-12-08", counts: { podium: 25, accents: 14, clownsuit: 9, voicebox: 9, escortcheck: 8, epitaph: 7, goodcompany: 6, hearthglow: 6, reallifebuffs: 6, wanderlust: 5, postcards: 5, rollcall: 5, haul: 3, ekezetfix: 2, gyorsmondat: 2, magyarlfg: 2, magyarora: 2, mailroom: 2, muster: 2, pugszotar: 2, recipepocket: 2, talkkeys: 2, "watchers-ledger": 1, alarmwise: 0, altwise: 0, backlog: 0, campwise: 0, duelwise: 0, gearwise: 0, honorwise: 0, ilvlwise: 0, zonewise: 0 } };
+
+// Addon of the day: rotates daily through the most downloaded addons (at least 5 downloads), so it is always a popular one.
+const POPULAR = Object.entries(DOWNLOADS.counts).filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sl]) => sl);
+const dayIndex = Math.floor(Date.now() / 86400000);
+export const DAILY_ADDON = POPULAR[dayIndex % POPULAR.length];
