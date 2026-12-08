@@ -8,7 +8,7 @@ last_verified: 2026-12-07
 confidence: early
 authorship: ai-assisted
 order: 30
-related_addons: [muster, rollcall]
+related_addons: [doorcheck, muster]
 affiliate: sidebar
 sources:
   - https://www.warcrafttavern.com/forever/news/onyxias-lair-raid-will-still-require-attunement-in-wow-forever/
