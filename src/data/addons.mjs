@@ -28,6 +28,8 @@ export const ADDONS = [
     pitch: "Where can I buy this? Remembers every merchant you visit and shows who sells an item in its tooltip, cheapest first.", topics: ["leveling"] },
   { slug: "lootlore", name: "Lootlore", logo: "lootlore", page: `${WS}/lootlore`, curseforge: null,
     pitch: "Your own drop rates: item tooltips show which creatures dropped it for you and how often, learned from your loot.", topics: ["leveling"] },
+  { slug: "rarelore", name: "Rarelore", logo: "rarelore", page: `${WS}/rarelore`, curseforge: null,
+    pitch: "Rare spawn alerts learned from the game: where and when you saw each rare, and respawn times measured from kills.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
