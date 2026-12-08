@@ -68,6 +68,8 @@ export const ADDONS = [
     pitch: "Whispers you missed while AFK or in combat: one line when you are back, and /backlog to read them.", topics: ["fun"] },
   { slug: "hearthbook", name: "Hearthbook", logo: "hearthbook", page: `${WS}/hearthbook`, curseforge: null,
     pitch: "Where is each of your characters bound, and when is their hearthstone ready? /hs lists them all.", topics: ["leveling"] },
+  { slug: "goldflow", name: "Goldflow", logo: "goldflow", page: `${WS}/goldflow`, curseforge: null,
+    pitch: "Where does your money come from, and where does it go? Income and spending by source, per session and per day.", topics: ["gold", "leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
