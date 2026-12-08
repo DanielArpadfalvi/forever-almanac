@@ -50,6 +50,8 @@ export const ADDONS = [
     pitch: "Who won what in this run? Keeps the group's loot rolls per run and per player, so you can check instead of guess.", topics: ["dungeons", "raids"] },
   { slug: "packwise", name: "Packwise", logo: "packwise", page: `${WS}/packwise`, curseforge: null,
     pitch: "How many come along when you pull this one? Learns pull sizes from your own fights and shows them on enemy tooltips.", topics: ["leveling", "hardcore"] },
+  { slug: "breather", name: "Breather", logo: "breather", page: `${WS}/breather`, curseforge: null,
+    pitch: "How much of your play time goes to resting? Splits each session into fighting, recovering and other time.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
