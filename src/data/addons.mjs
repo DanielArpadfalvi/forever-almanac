@@ -112,6 +112,8 @@ export const ADDONS = [
     pitch: "Item level on item tooltips, compared with what you wear in that slot, and your average item level.", topics: ["leveling", "dungeons"] },
   { slug: "shardwise", name: "Shardwise", logo: "shardwise", page: `${WS}/shardwise`, curseforge: null,
     pitch: "For warlocks: a note out of combat when your soul shards run low or there is no room for new ones.", topics: ["dungeons", "raids", "leveling"] },
+  { slug: "duelwise", name: "Duelwise", logo: "duelwise", page: `${WS}/duelwise`, curseforge: null,
+    pitch: "Your duel record per opponent: wins, losses, flights and last duel.", topics: ["pvp", "fun"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
