@@ -44,6 +44,8 @@ export const ADDONS = [
     pitch: "How many hours do your arrows, water and reagents last? Learns your rate per hour of play and warns you in time.", topics: ["leveling", "dungeons"] },
   { slug: "pathwise", name: "Pathwise", logo: "pathwise", page: `${WS}/pathwise`, curseforge: null,
     pitch: "How long does it take to get there? Learns travel times between places and finds the quickest known route.", topics: ["leveling"] },
+  { slug: "pugbook", name: "Pugbook", logo: "pugbook", page: `${WS}/pugbook`, curseforge: null,
+    pitch: "Have I grouped with this player before? Remembers groups, instances and your notes, and tells only you when they join again.", topics: ["dungeons", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
