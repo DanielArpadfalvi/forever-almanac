@@ -56,6 +56,8 @@ export const ADDONS = [
     pitch: "What bites where? Your fishing catches per zone, with percentages and the best zone on item tooltips.", topics: ["professions", "gold"] },
   { slug: "roomwise", name: "Roomwise", logo: "roomwise", page: `${WS}/roomwise`, curseforge: null,
     pitch: "Bags full? Warns out of combat when space runs low and lists the stacks worth the least, so you know what to drop.", topics: ["leveling"] },
+  { slug: "logkeeper", name: "Logkeeper", logo: "logkeeper", page: `${WS}/logkeeper`, curseforge: null,
+    pitch: "Keep the quest log tidy: which quests turned gray at your level up, which are ready to turn in, and how full the log is.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
