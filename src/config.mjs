@@ -41,4 +41,4 @@ export const ADS = {
 export const PROMO_LIMITS = { addonCards: 2, affiliate: 1, ads: 4 };
 
 // Data controller shown on /privacy/ (GDPR Art. 13). The draft notice disappears once both are filled in.
-export const CONTROLLER = { name: "Árpádfalvi Dániel", email: "", country: "Hungary", authority: { name: "Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)", url: "https://naih.hu" } };
+export const CONTROLLER = { name: "Árpádfalvi Dániel", email: "wantedhs@gmail.com", country: "Hungary", authority: { name: "Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)", url: "https://naih.hu" } };

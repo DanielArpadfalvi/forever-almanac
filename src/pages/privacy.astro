@@ -4,7 +4,13 @@ import { SITE, CONTROLLER } from "../config.mjs";
 const ready = Boolean(CONTROLLER.name && CONTROLLER.email);
 ---
 <Page icon="lock" accent="frost" eyebrow="Legal" title="Privacy" description="What data Forever Almanac collects (very little), why, and who processes it." updated="2026-12-09">
-  <p class="stale small">Draft. The data controller's contact details must be filled in before the site goes live.</p>
+  {!ready && <p class="stale small">Draft. The data controller's contact details must be filled in before the site goes live.</p>}
+  {ready && (
+    <>
+      <h2>Who is responsible</h2>
+      <p>The data controller for this site is <strong>{CONTROLLER.name}</strong> ({CONTROLLER.country}), who runs Forever Almanac and Forever Workshop. Contact: <a href={`mailto:${CONTROLLER.email}`}>{CONTROLLER.email}</a>.</p>
+    </>
+  )}
   <h2>Short version</h2>
   <p>We set no cookies and run no tracking that identifies you. We count page views and clicks in aggregate.</p>
   <h2>What we collect</h2>
@@ -17,6 +23,7 @@ const ready = Boolean(CONTROLLER.name && CONTROLLER.email);
   <ul>
     <li>Cloudflare (hosting, analytics)</li>
     <li>Supabase (click counts)</li>
+    <li>GitHub: the addon request box on the home page loads the public request list straight from GitHub in your browser, and the "Send request" button opens a form on github.com. GitHub's privacy statement applies there.</li>
   </ul>
   <p>Like any web server, these providers may keep short-lived technical logs (for example IP addresses for security). Their own privacy policies apply to those logs.</p>
   <h2>Third-party links</h2>
