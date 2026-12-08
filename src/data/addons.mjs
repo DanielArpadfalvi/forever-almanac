@@ -66,6 +66,8 @@ export const ADDONS = [
     pitch: "Which crafting cooldowns are ready, on all your characters? Mooncloth, transmutes and more, with a note at login.", topics: ["professions", "gold"] },
   { slug: "backlog", name: "Backlog", logo: "backlog", page: `${WS}/backlog`, curseforge: null,
     pitch: "Whispers you missed while AFK or in combat: one line when you are back, and /backlog to read them.", topics: ["fun"] },
+  { slug: "hearthbook", name: "Hearthbook", logo: "hearthbook", page: `${WS}/hearthbook`, curseforge: null,
+    pitch: "Where is each of your characters bound, and when is their hearthstone ready? /hs lists them all.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
