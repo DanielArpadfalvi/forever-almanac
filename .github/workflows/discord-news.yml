@@ -1,0 +1,43 @@
+# Posts every newly published news post (src/content/posts, draft: false) to Discord #announcements.
+# Needs the repository secret DISCORD_NEWS_WEBHOOK (the #announcements webhook URL). Without it the job is skipped.
+name: discord-news
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/posts/**"
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Post new published articles to Discord
+        env:
+          DISCORD_NEWS_WEBHOOK: ${{ secrets.DISCORD_NEWS_WEBHOOK }}
+        run: |
+          if [ -z "$DISCORD_NEWS_WEBHOOK" ]; then
+            echo "::notice::DISCORD_NEWS_WEBHOOK secret is not set; skipping."
+            exit 0
+          fi
+          # Files added in this push under src/content/posts (previous commit -> this commit).
+          for FILE in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- src/content/posts/ || true); do
+            [ -f "$FILE" ] || continue
+            # Only published posts: draft must be false and the post must not be retracted.
+            if grep -qE '^draft: true' "$FILE" || grep -qE '^retracted: true' "$FILE"; then
+              echo "Skipping draft or retracted: $FILE"; continue
+            fi
+            TITLE=$(grep -m1 '^title:' "$FILE" | sed -E 's/^title:[[:space:]]*"?//; s/"?[[:space:]]*$//')
+            DESC=$(grep -m1 '^description:' "$FILE" | sed -E 's/^description:[[:space:]]*"?//; s/"?[[:space:]]*$//')
+            ID=$(basename "$FILE" .md)
+            URL="https://forever-almanac.pages.dev/news/${ID}/"
+            CONTENT=$(printf '**New on Forever Almanac: %s**\n%s\n%s' "$TITLE" "$DESC" "$URL")
+            PAYLOAD=$(jq -n --arg content "$CONTENT" '{content: $content, allowed_mentions: {parse: []}}')
+            curl -sS -X POST -H "Content-Type: application/json" -d "$PAYLOAD" "$DISCORD_NEWS_WEBHOOK" >/dev/null
+            echo "Posted: $TITLE"
+            sleep 2
+          done
