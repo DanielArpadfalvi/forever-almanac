@@ -294,3 +294,17 @@ ul.events li{display:flex;gap:12px;align-items:flex-start}
 .req-list li:last-child{border-bottom:0}
 .req-votes{float:right;color:var(--mut);font-size:13px}
 .req-done{font:700 10px/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--green);border:1px solid var(--green);border-radius:4px;padding:2px 5px;margin-left:6px}
+
+/* addons page: category chips (anchor links) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 6px}
+a.chip{display:inline-block;text-decoration:none}
+a.chip:hover{color:#fff}
+
+/* in-game class and profession icons */
+.wow-icon{display:block;flex:none;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent-solid,var(--gold)) 55%,#000);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 16px color-mix(in srgb,var(--accent-solid,var(--gold)) 45%,transparent)}
+.guide-card .art .wow-icon{width:52px;height:52px}
+.ph-title{display:flex;align-items:flex-start;gap:14px}
+.ph-title .wow-icon{width:48px;height:48px;margin-top:.12em}
+/* .hub-icons per-link icon rules are generated in src/layouts/Guide.astro */
+.hub-icons td a[href^="/guides/"]{white-space:nowrap}

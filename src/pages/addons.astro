@@ -3,20 +3,39 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { ADDONS } from "../data/addons.mjs";
 import { SITE } from "../config.mjs";
+// Sections by each addon's FIRST topic; anything unmapped goes to "More". Empty groups are skipped.
+const GROUPS = [
+  { id: "raids", label: "Raids & dungeons", topics: ["raids", "dungeons", "reputation"] },
+  { id: "leveling", label: "Leveling & questing", topics: ["leveling", "hardcore"] },
+  { id: "professions", label: "Professions & gold", topics: ["professions", "gold"] },
+  { id: "pvp", label: "PvP", topics: ["pvp"] },
+  { id: "fun", label: "Fun & social", topics: ["fun"] },
+  { id: "more", label: "More", topics: [] as string[] },
+];
+const groupOf = (a: any) => (GROUPS.find((g) => g.topics.includes(a.topics?.[0])) ?? GROUPS[GROUPS.length - 1]).id;
+const groups = GROUPS.map((g) => ({ ...g, items: ADDONS.filter((a) => groupOf(a) === g.id) })).filter((g) => g.items.length > 0);
 ---
 <Base title="Free WoW: Forever Addons by Forever Workshop" description="Free, open-source WoW: Forever addons by Forever Workshop, the team behind this site: raid building, reputation tracking, leveling helpers and more.">
   <PageHero slot="hero" icon="addon" accent="fel" eyebrow="Forever Workshop · free and open source" title="Our addons" />
   <p class="mut" style="margin-top:28px">Forever Workshop, the team behind this site, makes these addons. All of them are free and open source (MIT), with no paywalled features. Full details and downloads are on <a href={SITE.workshop}>forever-workshop.pages.dev</a>.</p>
-  <div class="cards">
-    {ADDONS.map((a) => (
-      <div class="card addon-card">
-        <img src={`/addons/${a.logo}.png`} alt="" width="64" height="64" loading="lazy" />
-        <div>
-          <h3>{a.name}</h3>
-          <p class="small mut" style="margin:0 0 8px">{a.pitch}</p>
-          <a class="small" href={a.page} rel="noopener" data-track={`addon:${a.slug}:catalog`.slice(0, 40)}>Details & download</a>
-        </div>
+  <nav class="chips" aria-label="Addon categories">
+    {groups.map((g) => <a class="chip" href={`#g-${g.id}`}>{g.label}<span>{g.items.length}</span></a>)}
+  </nav>
+  {groups.map((g) => (
+    <section>
+      <h2 id={`g-${g.id}`}>{g.label}</h2>
+      <div class="cards">
+        {g.items.map((a) => (
+          <div class="card addon-card">
+            <img src={`/addons/${a.logo}.png`} alt="" width="64" height="64" loading="lazy" />
+            <div>
+              <h3>{a.name}</h3>
+              <p class="small mut" style="margin:0 0 8px">{a.pitch}</p>
+              <a class="small" href={a.page} rel="noopener" data-track={`addon:${a.slug}:catalog`.slice(0, 40)}>Details & download</a>
+            </div>
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
+    </section>
+  ))}
 </Base>

@@ -6,7 +6,7 @@ import AdSlot from "../components/AdSlot.astro";
 import Authorship from "../components/Authorship.astro";
 import { SITE } from "../config.mjs";
 import PageHero from "../components/PageHero.astro";
-import { guideArt } from "../lib/guide-art.mjs";
+import { guideArt, CLASS_COLORS, PROFESSIONS } from "../lib/guide-art.mjs";
 import { ADDONS } from "../data/addons.mjs";
 
 interface Props { entry: any; headings: { depth: number; slug: string; text: string }[] }
@@ -20,6 +20,10 @@ const toc = headings.filter((h) => h.depth === 2);
 const addons = (g.related_addons.length ? g.related_addons : ADDONS.filter((a) => a.topics.some((t) => g.topics.includes(t))).map((a) => a.slug)).slice(0, 2);
 const art = guideArt(entry.id, g.topics);
 const crumbs = entry.id.split("/").slice(0, -1);
+// Hub pages (classes, professions): small in-game icon before each guide link in the tables, no markdown changes.
+const hubItems = entry.id === "classes" ? Object.keys(CLASS_COLORS) : entry.id === "professions" ? PROFESSIONS : [];
+const hubSel = (n: string) => `.hub-icons td a[href="/guides/${entry.id}/${n}/"]::before`;
+const hubCss = hubItems.length ? `${hubItems.map(hubSel).join(",")}{content:"";display:inline-block;width:20px;height:20px;margin-right:7px;vertical-align:-5px;border-radius:4px;background:center/cover no-repeat;box-shadow:0 0 0 1px var(--line2)}` + hubItems.map((n) => `${hubSel(n)}{background-image:url(/icons/${n}.jpg)}`).join("") : "";
 const jsonld = [
   {
     "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
@@ -34,7 +38,7 @@ const jsonld = [
 ];
 ---
 <Base title={g.title} description={g.description} jsonld={jsonld}>
-  <PageHero slot="hero" title={g.title} lead={g.description} icon={art.icon} accent={`raid-${art.accent}`}
+  <PageHero slot="hero" title={g.title} lead={g.description} icon={art.icon} accent={art.classColor ?? `raid-${art.accent}`} img={art.img}
     eyebrow={`${g.topics.includes("raids") ? "Raid guide" : "Guide"} · WoW: Forever`}
     crumbs={[{ href: "/guides/", label: "Guides" }, ...crumbs.map((c: string, i: number) => ({ href: `/guides/${crumbs.slice(0, i + 1).join("/")}/`, label: c.replace(/-/g, " ") }))]}>
     <div class="badges">
@@ -43,8 +47,9 @@ const jsonld = [
       <span class="small mut">Last verified {lastVerified.toISOString().slice(0, 10)}{g.changelog.length > 0 && <> · <a href="#changelog">changelog</a></>}</span>
     </div>
   </PageHero>
+  {hubCss && <style is:inline set:html={hubCss}></style>}
   <div class="grid">
-    <article class="prose">
+    <article class:list={["prose", hubCss && "hub-icons"]}>
       {stale && <p class="stale">This guide was last checked against patch {g.patch} on {lastVerified.toISOString().slice(0, 10)}. Parts may be out of date.</p>}
       {g.affiliate === "inline" && <RestedXP slot={`guide-inline:${entry.id.split("/").pop()}`} variant="inline" />}
       <slot />

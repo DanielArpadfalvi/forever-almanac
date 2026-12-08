@@ -7,11 +7,12 @@ interface Props {
   title: string; lead?: string; leadHtml?: string; // leadHtml: trusted, hand-written markup only eyebrow?: string; icon?: any;
   accent?: keyof typeof COLORS | string; // a COLORS key, or a raid-* class name
   crumbs?: { href: string; label: string }[];
+  img?: string | null; // in-game icon shown next to the title (class/profession guides)
 }
-const { title, lead, leadHtml, eyebrow, icon, accent = "gold", crumbs = [] } = Astro.props;
+const { title, lead, leadHtml, eyebrow, icon, accent = "gold", crumbs = [], img } = Astro.props;
 const raid = accent.startsWith("raid-");
 const glowMap: Record<string, string> = { "raid-barrow-deeps": COLORS.fel, "raid-hyjal-summit": COLORS.ember, "raid-onyxia": COLORS.blood, "raid-leveling": COLORS.frost, "raid-all": COLORS.epic };
-const glow = raid ? glowMap[accent] ?? COLORS.gold : (COLORS as any)[accent] ?? COLORS.gold;
+const glow = raid ? glowMap[accent] ?? COLORS.gold : accent.startsWith("#") ? accent : (COLORS as any)[accent] ?? COLORS.gold;
 const style = raid ? undefined : `--accent-solid:${glow}`;
 ---
 <section class:list={["hero page-hero", raid && accent]} style={style} aria-labelledby="ph-h">
@@ -23,7 +24,7 @@ const style = raid ? undefined : `--accent-solid:${glow}`;
     <div class="ph-row">
       <div>
         {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-        <h1 id="ph-h">{title}</h1>
+        {img ? <h1 id="ph-h" class="ph-title"><img class="wow-icon" src={img} alt="" width="48" height="48" />{title}</h1> : <h1 id="ph-h">{title}</h1>}
         {leadHtml ? <p class="lead" set:html={leadHtml} /> : lead && <p class="lead">{lead}</p>}
         <slot />
       </div>
