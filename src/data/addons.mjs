@@ -128,6 +128,8 @@ export const ADDONS = [
     pitch: "Log out in the right place: rested experience at a glance.", topics: ["leveling"] },
   { slug: "gearwise", name: "Gearwise", logo: "gearwise", page: `${WS}/gearwise`, curseforge: null,
     pitch: "Gear sets for the classic client.", topics: ["raids", "dungeons", "pvp"] },
+  { slug: "rezwise", name: "Rezwise", logo: "rezwise", page: `${WS}/rezwise`, curseforge: null,
+    pitch: "Who to resurrect after a wipe.", topics: ["dungeons", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
