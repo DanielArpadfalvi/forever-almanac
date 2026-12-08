@@ -46,4 +46,4 @@ These details come from beta datamining, so recipe counts and the title list may
 
 If you want a daily reminder to visit a campsite, [Hearthglow](https://forever-workshop.pages.dev/hearthglow.html) from Forever Workshop reminds you about campfires and rested XP while you are away. It is free, MIT-licensed, and out of combat.
 
-Leveling a character from scratch? [RestedXP](https://shop.restedxp.com/ref/wanteder/) (affiliate link) is one place to look for leveling tools. We may earn a commission if you buy through it, at no extra cost to you.
+Leveling a character from scratch? <a href="https://shop.restedxp.com/ref/wanteder/" rel="sponsored noopener" target="_blank">RestedXP</a> (affiliate link) is one place to look for leveling tools. We may earn a commission if you buy through it, at no extra cost to you.

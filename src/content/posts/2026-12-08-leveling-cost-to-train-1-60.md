@@ -36,4 +36,4 @@ If you want a free daily activity that keeps you moving while you level, [Wander
 
 If you want help tracking rested XP and campfires while you are away, [Hearthglow](https://forever-workshop.pages.dev/hearthglow.html) does that too. It is free and MIT-licensed.
 
-For a paid option, [RestedXP](https://shop.restedxp.com/ref/wanteder/) is an affiliate link on this site. We may earn a commission if you buy through it, at no extra cost to you. Check what it offers against your budget before you decide.
+For a paid option, <a href="https://shop.restedxp.com/ref/wanteder/" rel="sponsored noopener" target="_blank">RestedXP</a> is an affiliate link on this site. We may earn a commission if you buy through it, at no extra cost to you. Check what it offers against your budget before you decide.

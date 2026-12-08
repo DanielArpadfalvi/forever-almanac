@@ -41,4 +41,4 @@ Holy damage now gets extra threat from Righteous Fury, but the healing side lost
 
 The tracker warns that some tooltips still show values from before the hotfixes, so check the live numbers before you respec. If a spell is missing from your trainer, you are probably on a different patch build than the one the analysis used.
 
-Leveling a paladin right now? [RestedXP](https://shop.restedxp.com/ref/wanteder/) (affiliate link) is one place to look at leveling tools. We may earn a commission if you buy through it, at no extra cost to you.
+Leveling a paladin right now? <a href="https://shop.restedxp.com/ref/wanteder/" rel="sponsored noopener" target="_blank">RestedXP</a> (affiliate link) is one place to look at leveling tools. We may earn a commission if you buy through it, at no extra cost to you.

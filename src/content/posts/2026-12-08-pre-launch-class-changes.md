@@ -37,7 +37,7 @@ Respawn rates in the starting zones were adjusted for the launch crowds. The not
 
 ## How to use this in your leveling
 
-If you level quickly, the changes above affect your rotation more than your gear. Keep a short note of the class you are playing, the patch you tested on, and the spells you changed your macros for. The [RestedXP shop](https://shop.restedxp.com/ref/wanteder/) (affiliate link) is one place many players look for leveling tools, so check what fits your pace before you buy anything.
+If you level quickly, the changes above affect your rotation more than your gear. Keep a short note of the class you are playing, the patch you tested on, and the spells you changed your macros for. The <a href="https://shop.restedxp.com/ref/wanteder/" rel="sponsored noopener" target="_blank">RestedXP shop</a> (affiliate link) is one place many players look for leveling tools, so check what fits your pace before you buy anything.
 
 For a free in-game reminder while you level, [Hearthglow](https://forever-workshop.pages.dev/hearthglow.html) from Forever Workshop reminds you about rested XP and campfires while you are away. It is free and MIT-licensed, and it stays out of combat.
 
