@@ -62,6 +62,8 @@ export const ADDONS = [
     pitch: "Did you forget your own buffs? One line out of combat when a self-buff you know is missing. Never casts for you.", topics: ["leveling", "dungeons"] },
   { slug: "edgewise", name: "Edgewise", logo: "edgewise", page: `${WS}/edgewise`, curseforge: null,
     pitch: "Is your weapon skill behind? One line out of combat when the weapon you hold is 15+ points behind, and /edge for all skills.", topics: ["leveling"] },
+  { slug: "cooldowner", name: "Cooldowner", logo: "cooldowner", page: `${WS}/cooldowner`, curseforge: null,
+    pitch: "Which crafting cooldowns are ready, on all your characters? Mooncloth, transmutes and more, with a note at login.", topics: ["professions", "gold"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
