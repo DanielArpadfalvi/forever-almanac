@@ -102,6 +102,8 @@ export const ADDONS = [
     pitch: "Remembers when you last saw each friend online, with their level and zone, and tells you when a friend levels up.", topics: ["fun", "dungeons"] },
   { slug: "spotwise", name: "Spotwise", logo: "spotwise", page: `${WS}/spotwise`, curseforge: null,
     pitch: "Your coordinates under the minimap, and saved spots with distance and direction.", topics: ["leveling", "professions", "fun"] },
+  { slug: "savewise", name: "Savewise", logo: "savewise", page: `${WS}/savewise`, curseforge: null,
+    pitch: "A gold goal for your mount or a recipe: progress, hours of play left, and a note when you reach it.", topics: ["gold", "leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
