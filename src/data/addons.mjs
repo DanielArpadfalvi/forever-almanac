@@ -96,6 +96,8 @@ export const ADDONS = [
     pitch: "For priests, druids, mages and paladins: one command lists who in your group is missing your class buff.", topics: ["dungeons", "raids"] },
   { slug: "pointwise", name: "Pointwise", logo: "pointwise", page: `${WS}/pointwise`, curseforge: null,
     pitch: "A reminder out of combat when you have unspent talent points, and saved builds to follow after a respec.", topics: ["leveling"] },
+  { slug: "rankwise", name: "Rankwise", logo: "rankwise", page: `${WS}/rankwise`, curseforge: null,
+    pitch: "Tells you which action bar buttons still use an old spell rank after training, and updates them on command.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
