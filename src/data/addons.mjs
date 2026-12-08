@@ -72,6 +72,8 @@ export const ADDONS = [
     pitch: "Where does your money come from, and where does it go? Income and spending by source, per session and per day.", topics: ["gold", "leveling"] },
   { slug: "flightbook", name: "Flightbook", logo: "flightbook", page: `${WS}/flightbook`, curseforge: null,
     pitch: "How long is this flight? Flight times learned from your own flights, on the flight map and at take-off.", topics: ["leveling"] },
+  { slug: "restock", name: "Restock", logo: "restock", page: `${WS}/restock`, curseforge: null,
+    pitch: "A shopping list for vendors: set targets for arrows, reagents or food, see what is missing, buy it with /restock buy.", topics: ["leveling", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
