@@ -84,6 +84,8 @@ export const ADDONS = [
     pitch: "A note out of combat before your poison, oil or sharpening stone wears off, and which coatings are in your bags.", topics: ["leveling", "dungeons", "raids"] },
   { slug: "stashbook", name: "Stashbook", logo: "stashbook", page: `${WS}/stashbook`, curseforge: null,
     pitch: "Item tooltips show how many of it each of your characters holds, in bags and bank; /stash searches them all.", topics: ["professions", "gold"] },
+  { slug: "mailclock", name: "Mailclock", logo: "mailclock", page: `${WS}/mailclock`, curseforge: null,
+    pitch: "A note at login when mail with items or gold is about to expire on any of your characters.", topics: ["gold", "professions"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
