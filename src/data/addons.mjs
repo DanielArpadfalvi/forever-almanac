@@ -174,4 +174,6 @@ export const DOWNLOADS = { asOf: "2026-12-08", counts: { podium: 25, accents: 14
 // Addon of the day: rotates daily through the most downloaded addons (at least 5 downloads), so it is always a popular one.
 const POPULAR = Object.entries(DOWNLOADS.counts).filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sl]) => sl);
 const dayIndex = Math.floor(Date.now() / 86400000);
-export const DAILY_ADDON = POPULAR[dayIndex % POPULAR.length];
+// Pinned: Podium is the most downloaded addon right now (owner's choice, 2026-12-09). Set to null to rotate again.
+export const FEATURED_ADDON = "podium";
+export const DAILY_ADDON = FEATURED_ADDON ?? POPULAR[dayIndex % POPULAR.length];

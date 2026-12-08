@@ -14,7 +14,7 @@ const others = ADDONS.filter((x) => x.slug !== a.slug).slice(0, 8);
     <div class="pf-main">
       <div class="pf-logo"><img src={`/addons/${a.logo}.png`} alt="" width="112" height="112" loading="lazy" /></div>
       <div>
-        <span class="lbl">Addon of the day · free · made by us</span>
+        <span class="lbl">Recommended addon · most popular · free</span>
         <h2 id={`ad-${a.slug}`} class="no-rule">{a.name}</h2>
         <p>{why ?? a.pitch}</p>
         <div class="badges" style="margin:0 0 14px">{a.topics.map((t: string) => <span class="badge b-ok">{t}</span>)}<span class="badge b-ai">open source · MIT</span></div>
