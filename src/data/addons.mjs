@@ -48,6 +48,8 @@ export const ADDONS = [
     pitch: "Have I grouped with this player before? Remembers groups, instances and your notes, and tells only you when they join again.", topics: ["dungeons", "raids"] },
   { slug: "rollbook", name: "Rollbook", logo: "rollbook", page: `${WS}/rollbook`, curseforge: null,
     pitch: "Who won what in this run? Keeps the group's loot rolls per run and per player, so you can check instead of guess.", topics: ["dungeons", "raids"] },
+  { slug: "packwise", name: "Packwise", logo: "packwise", page: `${WS}/packwise`, curseforge: null,
+    pitch: "How many come along when you pull this one? Learns pull sizes from your own fights and shows them on enemy tooltips.", topics: ["leveling", "hardcore"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
