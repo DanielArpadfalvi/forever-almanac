@@ -1,8 +1,9 @@
 ---
 import Page from "../layouts/Page.astro";
-import { SITE } from "../config.mjs";
+import { SITE, CONTROLLER } from "../config.mjs";
+const ready = Boolean(CONTROLLER.name && CONTROLLER.email);
 ---
-<Page icon="lock" accent="frost" eyebrow="Legal" title="Privacy" description="What data Forever Almanac collects (very little), why, and who processes it." updated="2026-12-07">
+<Page icon="lock" accent="frost" eyebrow="Legal" title="Privacy" description="What data Forever Almanac collects (very little), why, and who processes it." updated="2026-12-09">
   <p class="stale small">Draft. The data controller's contact details must be filled in before the site goes live.</p>
   <h2>Short version</h2>
   <p>We set no cookies and run no tracking that identifies you. We count page views and clicks in aggregate.</p>
@@ -23,5 +24,6 @@ import { SITE } from "../config.mjs";
   <h2>Ads</h2>
   <p>There are no ads at the moment. If we add personalised ads, we will ask for your consent first and update this page.</p>
   <h2>Your rights</h2>
-  <p>Under the GDPR you can ask what we hold about you. Because we store nothing that identifies you, there is usually nothing to show. You can contact us on <a href={SITE.discord} rel="noopener">Discord</a>.</p>
+  <p>Under the GDPR you can ask what we hold about you. Because we store nothing that identifies you, there is usually nothing to show. You can contact us {ready ? <>by email at <a href={`mailto:${CONTROLLER.email}`}>{CONTROLLER.email}</a> or </> : ""}on <a href={SITE.discord} rel="noopener">Discord</a>.</p>
+  <p>You also have the right to lodge a complaint with a supervisory authority. In {CONTROLLER.country} this is the <a href={CONTROLLER.authority.url} rel="noopener">{CONTROLLER.authority.name}</a>.</p>
 </Page>
