@@ -82,6 +82,8 @@ export const ADDONS = [
     pitch: "All your characters at a glance: level, money, and the rested XP each one has built up since you last played it.", topics: ["leveling"] },
   { slug: "coatwise", name: "Coatwise", logo: "coatwise", page: `${WS}/coatwise`, curseforge: null,
     pitch: "A note out of combat before your poison, oil or sharpening stone wears off, and which coatings are in your bags.", topics: ["leveling", "dungeons", "raids"] },
+  { slug: "stashbook", name: "Stashbook", logo: "stashbook", page: `${WS}/stashbook`, curseforge: null,
+    pitch: "Item tooltips show how many of it each of your characters holds, in bags and bank; /stash searches them all.", topics: ["professions", "gold"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
