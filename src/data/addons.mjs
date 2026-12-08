@@ -34,6 +34,8 @@ export const ADDONS = [
     pitch: "Where is the nearest repair, bank, flight master or mailbox? Learned from the services you use, with direction and a map pin.", topics: ["leveling"] },
   { slug: "repwise", name: "Repwise", logo: "repwise", page: `${WS}/repwise`, curseforge: null,
     pitch: "How many more kills or quests to Honored? Learns what gives reputation from your own gains.", topics: ["leveling"] },
+  { slug: "craftlore", name: "Craftlore", logo: "craftlore", page: `${WS}/craftlore`, curseforge: null,
+    pitch: "How many crafts per skill point, really? Measures each recipe's chance at your skill from your own crafting.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
