@@ -122,6 +122,8 @@ export const ADDONS = [
     pitch: "What happened in the guild while you were away.", topics: ["fun", "raids"] },
   { slug: "honorwise", name: "Honorwise", logo: "honorwise", page: `${WS}/honorwise`, curseforge: null,
     pitch: "Is this player still worth honor today?", topics: ["pvp"] },
+  { slug: "alarmwise", name: "Alarmwise", logo: "alarmwise", page: `${WS}/alarmwise`, curseforge: null,
+    pitch: "Personal timers and alarms, only for you.", topics: ["fun", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
