@@ -76,6 +76,8 @@ export const ADDONS = [
     pitch: "A shopping list for vendors: set targets for arrows, reagents or food, see what is missing, buy it with /restock buy.", topics: ["leveling", "raids"] },
   { slug: "wearwise", name: "Wearwise", logo: "wearwise", page: `${WS}/wearwise`, curseforge: null,
     pitch: "How long until your gear breaks? Durability warnings out of combat, the repair cost, and play time left at your wear rate.", topics: ["leveling", "dungeons"] },
+  { slug: "petwise", name: "Petwise", logo: "petwise", page: `${WS}/petwise`, curseforge: null,
+    pitch: "For hunters: a line out of combat when your pet's happiness drops, and which foods in your bags it accepts.", topics: ["leveling", "hardcore"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
