@@ -86,6 +86,8 @@ export const ADDONS = [
     pitch: "Item tooltips show how many of it each of your characters holds, in bags and bank; /stash searches them all.", topics: ["professions", "gold"] },
   { slug: "mailclock", name: "Mailclock", logo: "mailclock", page: `${WS}/mailclock`, curseforge: null,
     pitch: "A note at login when mail with items or gold is about to expire on any of your characters.", topics: ["gold", "professions"] },
+  { slug: "runlog", name: "Runlog", logo: "runlog", page: `${WS}/runlog`, curseforge: null,
+    pitch: "Times every dungeon run with the XP, XP per hour, money and deaths, and compares your dungeons.", topics: ["leveling", "dungeons"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
