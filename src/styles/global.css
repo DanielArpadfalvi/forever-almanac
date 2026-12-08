@@ -308,3 +308,8 @@ a.chip:hover{color:#fff}
 .ph-title .wow-icon{width:48px;height:48px;margin-top:.12em}
 /* .hub-icons per-link icon rules are generated in src/layouts/Guide.astro */
 .hub-icons td a[href^="/guides/"]{white-space:nowrap}
+
+.addon-search{display:flex;align-items:center;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.addon-search input{flex:1 1 320px;min-height:46px;padding:0 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:16px}
+.addon-search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.addon-card[hidden],.addon-group[hidden],.chips[hidden]{display:none}

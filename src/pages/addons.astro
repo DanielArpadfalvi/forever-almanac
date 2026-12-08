@@ -18,15 +18,19 @@ const groups = GROUPS.map((g) => ({ ...g, items: ADDONS.filter((a) => groupOf(a)
 <Base title="Free WoW: Forever Addons by Forever Workshop" description="Free, open-source WoW: Forever addons by Forever Workshop, the team behind this site: raid building, reputation tracking, leveling helpers and more.">
   <PageHero slot="hero" icon="addon" accent="fel" eyebrow="Forever Workshop · free and open source" title="Our addons" />
   <p class="mut" style="margin-top:28px">Forever Workshop, the team behind this site, makes these addons. All of them are free and open source (MIT), with no paywalled features. Full details and downloads are on <a href={SITE.workshop}>forever-workshop.pages.dev</a>.</p>
+  <div class="addon-search" role="search">
+    <input id="addon-q" type="search" placeholder={`Search ${ADDONS.length} addons (e.g. honor, mail, raid)`} aria-label="Search addons" autocomplete="off" />
+    <span id="addon-count" class="small mut" aria-live="polite"></span>
+  </div>
   <nav class="chips" aria-label="Addon categories">
     {groups.map((g) => <a class="chip" href={`#g-${g.id}`}>{g.label}<span>{g.items.length}</span></a>)}
   </nav>
   {groups.map((g) => (
-    <section>
+    <section class="addon-group">
       <h2 id={`g-${g.id}`}>{g.label}</h2>
       <div class="cards">
         {g.items.map((a) => (
-          <div class="card addon-card">
+          <div class="card addon-card" data-q={`${a.name} ${a.pitch} ${(a.topics || []).join(" ")}`}>
             <img src={`/addons/${a.logo}.png`} alt="" width="64" height="64" loading="lazy" />
             <div>
               <h3>{a.name}</h3>
@@ -38,4 +42,29 @@ const groups = GROUPS.map((g) => ({ ...g, items: ADDONS.filter((a) => groupOf(a)
       </div>
     </section>
   ))}
+  <p id="addon-none" class="mut" hidden>No addon matches that. Try a shorter word.</p>
+  <script>
+    const q = document.getElementById("addon-q") as HTMLInputElement;
+    const cnt = document.getElementById("addon-count")!;
+    const none = document.getElementById("addon-none")!;
+    const chips = document.querySelector(".chips") as HTMLElement;
+    const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const groups = [...document.querySelectorAll<HTMLElement>(".addon-group")].map((g) => ({ g, cards: [...g.querySelectorAll<HTMLElement>(".addon-card")].map((c) => ({ c, t: norm(c.dataset.q || c.textContent || "") })) }));
+    const run = () => {
+      const words = norm(q.value).trim().split(/\s+/).filter(Boolean);
+      const on = words.length > 0;
+      let n = 0;
+      chips.hidden = on;
+      for (const { g, cards } of groups) {
+        let k = 0;
+        for (const { c, t } of cards) { const hit = !on || words.every((w) => t.includes(w)); c.hidden = !hit; if (hit) k++; }
+        g.hidden = k === 0; n += k;
+      }
+      none.hidden = !on || n > 0;
+      cnt.textContent = on ? `${n} found` : "";
+    };
+    q.addEventListener("input", run);
+    const p = new URLSearchParams(location.search).get("q");
+    if (p) { q.value = p; run(); }
+  </script>
 </Base>
