@@ -92,6 +92,8 @@ export const ADDONS = [
     pitch: "A note out of combat before a profession hits its 75/150/225 cap, with the rank to learn next and the level it needs.", topics: ["professions", "leveling"] },
   { slug: "rewardwise", name: "Rewardwise", logo: "rewardwise", page: `${WS}/rewardwise`, curseforge: null,
     pitch: "Shows the vendor price of each quest reward choice and marks the most valuable one.", topics: ["leveling", "gold"] },
+  { slug: "boonwise", name: "Boonwise", logo: "boonwise", page: `${WS}/boonwise`, curseforge: null,
+    pitch: "For priests, druids, mages and paladins: one command lists who in your group is missing your class buff.", topics: ["dungeons", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
