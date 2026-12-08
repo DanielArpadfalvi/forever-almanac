@@ -20,6 +20,8 @@ export const ADDONS = [
     pitch: "Spirit healer or corpse run? Which items would break, how long the sickness lasts at your level, and how far your corpse is.", topics: ["leveling"] },
   { slug: "dingdiary", name: "Ding Diary", logo: "dingdiary", page: `${WS}/dingdiary`, curseforge: null,
     pitch: "A card with the story of every level: time, quest and kill XP, deaths, gold and zones, with your fastest level marked.", topics: ["leveling"] },
+  { slug: "questscribe", name: "Questscribe", logo: "questscribe", page: `${WS}/questscribe`, curseforge: null,
+    pitch: "Records a quest chain while you play it (NPC, zone, coordinates, level) and exports a clean step list. Help us confirm the attunements.", topics: ["leveling", "raids"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
