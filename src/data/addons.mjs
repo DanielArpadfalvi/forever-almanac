@@ -36,6 +36,8 @@ export const ADDONS = [
     pitch: "How many more kills or quests to Honored? Learns what gives reputation from your own gains.", topics: ["leveling"] },
   { slug: "craftlore", name: "Craftlore", logo: "craftlore", page: `${WS}/craftlore`, curseforge: null,
     pitch: "How many crafts per skill point, really? Measures each recipe's chance at your skill from your own crafting.", topics: ["leveling"] },
+  { slug: "grindwise", name: "Grindwise", logo: "grindwise", page: `${WS}/grindwise`, curseforge: null,
+    pitch: "Which creature levels you fastest? Experience per minute at your level, measured from your own kills.", topics: ["leveling"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
