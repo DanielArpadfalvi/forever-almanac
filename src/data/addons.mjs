@@ -58,6 +58,8 @@ export const ADDONS = [
     pitch: "Bags full? Warns out of combat when space runs low and lists the stacks worth the least, so you know what to drop.", topics: ["leveling"] },
   { slug: "logkeeper", name: "Logkeeper", logo: "logkeeper", page: `${WS}/logkeeper`, curseforge: null,
     pitch: "Keep the quest log tidy: which quests turned gray at your level up, which are ready to turn in, and how full the log is.", topics: ["leveling"] },
+  { slug: "selfcheck", name: "Selfcheck", logo: "selfcheck", page: `${WS}/selfcheck`, curseforge: null,
+    pitch: "Did you forget your own buffs? One line out of combat when a self-buff you know is missing. Never casts for you.", topics: ["leveling", "dungeons"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
