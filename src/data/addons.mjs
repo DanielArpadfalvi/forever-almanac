@@ -120,6 +120,8 @@ export const ADDONS = [
     pitch: "A log of your trades: with whom, what you gave and what you got.", topics: ["gold", "professions"] },
   { slug: "guildwise", name: "Guildwise", logo: "guildwise", page: `${WS}/guildwise`, curseforge: null,
     pitch: "What happened in the guild while you were away.", topics: ["fun", "raids"] },
+  { slug: "fieldbook", name: "Fieldbook", logo: "fieldbook", page: `${WS}/fieldbook`, curseforge: "https://www.curseforge.com/wow/addons/fieldbook-battleground-history",
+    pitch: "Every battleground you finish: result, honor and the full scoreboard, with win rates per map.", topics: ["pvp"] },
   { slug: "honorwise", name: "Honorwise", logo: "honorwise", page: `${WS}/honorwise`, curseforge: null,
     pitch: "Is this player still worth honor today?", topics: ["pvp"] },
   { slug: "alarmwise", name: "Alarmwise", logo: "alarmwise", page: `${WS}/alarmwise`, curseforge: null,
