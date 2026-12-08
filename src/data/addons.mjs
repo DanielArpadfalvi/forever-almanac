@@ -106,6 +106,8 @@ export const ADDONS = [
     pitch: "A gold goal for your mount or a recipe: progress, hours of play left, and a note when you reach it.", topics: ["gold", "leveling"] },
   { slug: "openwise", name: "Openwise", logo: "openwise", page: `${WS}/openwise`, curseforge: null,
     pitch: "Tells you when a clam, satchel or bag of loot lands in your bags, and opens them one at a time when you ask.", topics: ["leveling", "gold"] },
+  { slug: "zonewise", name: "Zonewise", logo: "zonewise", page: `${WS}/zonewise`, curseforge: null,
+    pitch: "Tells you when a zone is too dangerous or gives little XP at your level, and lists the zones that fit.", topics: ["leveling", "hardcore"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
