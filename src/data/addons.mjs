@@ -40,6 +40,8 @@ export const ADDONS = [
     pitch: "Which creature levels you fastest? Experience per minute at your level, measured from your own kills.", topics: ["leveling"] },
   { slug: "dustbag", name: "Dustbag", logo: "dustbag", page: `${WS}/dustbag`, curseforge: null,
     pitch: "Full bags again? Lists what you have not touched in a week, with vendor value; sells only dusty grays, only when you ask.", topics: ["leveling"] },
+  { slug: "supplywise", name: "Supplywise", logo: "supplywise", page: `${WS}/supplywise`, curseforge: null,
+    pitch: "How many hours do your arrows, water and reagents last? Learns your rate per hour of play and warns you in time.", topics: ["leveling", "dungeons"] },
   { slug: "rollcall", name: "RollCall", logo: "rollcall", page: `${WS}/rollcall`, curseforge: "https://www.curseforge.com/wow/addons/rollcall-referee",
     pitch: "/roll referee: first roll counts, rerolls and wrong ranges are flagged, one click announces the winner.", topics: ["raids", "dungeons"] },
   { slug: "goodcompany", name: "Good Company", logo: "goodcompany", page: `${WS}/goodcompany`, curseforge: "https://www.curseforge.com/wow/addons/good-company",
