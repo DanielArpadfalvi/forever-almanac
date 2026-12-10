@@ -17,18 +17,25 @@ import { RAIDS_OPEN_UTC } from "../data/resets.mjs";
       <span class="pulse"></span>
       <span><span class="lbl">Raids unlock in</span><span class="t" data-unlock-left>–</span></span>
     </div>
+    <a class="raids-open" href="/guides/raids/" data-raids-open hidden>
+      <span class="ro-glow" aria-hidden="true"></span>
+      <span class="ro-live"><span class="pulse"></span>Live now · all regions</span>
+      <span class="ro-title">Raids open!</span>
+      <span class="ro-sub">The Barrow Deeps, Hyjal Summit &amp; Onyxia's Lair are unlocked. Read the first-week guides <span aria-hidden="true">→</span></span>
+    </a>
   </div>
 </section>
 <script is:inline define:vars={{ open: RAIDS_OPEN_UTC }}>
   (function () {
-    var box = document.querySelector("[data-unlock]"), t = box.querySelector("[data-unlock-left]"), end = Date.parse(open);
+    var box = document.querySelector("[data-unlock]"), t = box.querySelector("[data-unlock-left]"),
+        banner = document.querySelector("[data-raids-open]"), end = Date.parse(open), timer;
     function tick() {
       var s = Math.floor((end - Date.now()) / 1000);
-      if (s <= 0) { box.hidden = true; return; }
-      box.hidden = false;
+      if (s <= 0) { box.hidden = true; banner.hidden = false; clearInterval(timer); return; }
+      box.hidden = false; banner.hidden = true;
       var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
       t.textContent = d + "d " + String(h).padStart(2, "0") + "h " + String(m).padStart(2, "0") + "m " + String(x).padStart(2, "0") + "s";
     }
-    tick(); setInterval(tick, 1000);
+    timer = setInterval(tick, 1000); tick();
   })();
 </script>
